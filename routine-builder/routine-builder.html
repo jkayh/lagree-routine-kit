@@ -1,0 +1,1573 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lagree Routine Builder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: neon sunset hero, then one working column (builder) beside a sticky clock + sheet preview; stacks on phones.
+   Deliberately single-theme: a night-time dreamwave look that reads the same on any host background. */
+:root{
+  --bg:#140a2b; --bg-2:#1d0f3b; --panel:#24124a; --panel-2:#2e1759; --ink:#f6ecff; --muted:#b9a3df; --line:#4b2b86;
+  --accent:#ff3fa4; --accent-2:#ff9a3c; --accent-ink:#1b0630; --cyan:#3ce8ff; --violet:#9b5cff;
+  --core:#ffd25e; --legs:#ff5d7a; --obl:#4dffb0; --arms:#5ab8ff;
+  --warn:#ffcf4d; --warn-bg:rgba(255,207,77,.12); --bad:#ff6b8a; --bad-bg:rgba(255,93,122,.14); --ok:#4dffb0; --ok-bg:rgba(77,255,176,.12);
+  --f-display:"Audiowide","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:.03em;margin:0;text-wrap:balance}
+h2{font-size:16px;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 10px rgba(60,232,255,.45)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.muted{color:var(--muted)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));height:calc(200px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,#1a0838 0%,#5a1470 26%,#c0267a 50%,#ff6a4d 70%,#ffb347 83%,#3a1160 83.2%,#140a2b 100%)}
+.sun{position:absolute;left:50%;bottom:30%;width:150px;height:150px;transform:translate(-50%,50%);border-radius:50%;
+  background:linear-gradient(180deg,#ffe37a 0%,#ff9a3c 45%,#ff3fa4 100%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 10px,transparent 10px 13px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 46% no-repeat;
+          mask:repeating-linear-gradient(180deg,#000 0 10px,transparent 10px 13px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 46% no-repeat;
+  filter:drop-shadow(0 0 30px rgba(255,90,140,.7))}
+#skyline{position:absolute;left:0;right:0;bottom:17%;width:100%;height:60%;display:block}
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:17%;perspective:120px;overflow:hidden;background:linear-gradient(180deg,#3a1160,#140a2b)}
+.floor::before{content:"";position:absolute;inset:-100% 0 0 0;transform:rotateX(62deg);transform-origin:bottom;
+  background-image:linear-gradient(90deg,rgba(60,232,255,.6) 1px,transparent 1px),linear-gradient(0deg,rgba(255,63,164,.65) 1px,transparent 1px);
+  background-size:40px 40px;animation:roll 2.4s linear infinite}
+@keyframes roll{to{background-position:0 40px}}
+@media (prefers-reduced-motion:reduce){.floor::before{animation:none}}
+.hero-text{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 18px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+.hero h1{font-size:clamp(26px,6vw,42px);line-height:1.05;letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff 0%,#ffd1f0 45%,#ff7ac8 62%,#7af0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,63,164,.7))}
+.hero p{margin:6px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffe3f6;text-shadow:0 0 8px rgba(255,63,164,.9)}
+
+/* ---------- top bar ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.status-line{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel-2);border-radius:9px;padding:7px 12px;font-weight:500}
+.btn:hover{border-color:var(--violet);box-shadow:0 0 12px rgba(155,92,255,.35)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--accent-ink);border:0;font-weight:700;box-shadow:0 0 18px rgba(255,63,164,.45)}
+.btn.small{padding:3px 9px;font-size:13px;border-radius:7px}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none}
+.btn.ghost:hover{border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.routines{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.routines[hidden]{display:none}
+.rchip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid var(--line);background:var(--bg-2);border-radius:12px;padding:8px 12px;min-width:150px;text-align:left}
+.rchip.on{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan),0 0 18px rgba(60,232,255,.25)}
+.rchip b{font-family:var(--f-display);font-weight:400;font-size:14px;letter-spacing:.03em}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+.pill.draft{color:var(--muted)}
+.pill.ready{color:var(--warn)}
+.pill.added{color:var(--ok)}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:14px;padding:16px}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.f input,.f select,.f textarea{font-size:15px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(60,232,255,.18)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);padding:8px 6px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:500}
+.seg button.on{background:linear-gradient(135deg,rgba(60,232,255,.28),rgba(155,92,255,.32));color:#fff;box-shadow:inset 0 0 0 1px var(--cyan)}
+
+/* ---------- blocks ---------- */
+.blocks{display:flex;flex-direction:column;gap:12px}
+.block{--c:var(--muted);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--panel)),var(--bg-2));box-shadow:0 0 18px color-mix(in srgb,var(--c) 14%,transparent);overflow:hidden}
+.block[data-kind="core"]{--c:var(--core)}
+.block[data-kind="legs"]{--c:var(--legs)}
+.block[data-kind="obl"]{--c:var(--obl)}
+.block[data-kind="arms"]{--c:var(--arms)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.bhead select,.bhead input{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:5px 8px}
+.bname{font-family:var(--f-display);font-size:15px;letter-spacing:.03em;color:var(--c);min-width:0}
+.drag{cursor:grab;color:var(--muted);border:0;background:transparent;padding:2px 4px;font-size:18px;line-height:1;touch-action:none;user-select:none}
+.drag:hover{color:var(--ink)}
+.dur{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.dur button{border:0;background:transparent;width:28px;height:28px;font-size:16px;color:var(--muted)}
+.dur button:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.dur span{font-variant-numeric:tabular-nums;font-size:13px;min-width:48px;text-align:center}
+.endmin{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.endmin input{width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.minnote{font-size:12px;color:var(--warn)}
+.bhead .sp{flex:1}
+.link{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.moves{display:flex;flex-direction:column}
+.move{display:grid;grid-template-columns:26px minmax(0,1fr) 150px auto;gap:8px;align-items:start;padding:8px 10px;border-top:1px solid rgba(155,92,255,.18)}
+.move:first-child{border-top:0}
+@media (max-width:560px){.move{grid-template-columns:26px minmax(0,1fr)}.move .tcol{grid-column:2}.move .mact{grid-column:2;justify-self:start}}
+.num{font-family:var(--f-display);font-size:14px;color:var(--c);padding-top:7px;text-align:center;cursor:grab;touch-action:none;user-select:none}
+.linked .num{cursor:default}
+.mus{font-size:12px;color:var(--cyan);opacity:.85;line-height:1.35;padding:0 2px}
+.mus.none{color:var(--muted);font-style:italic}
+.sheet td.mcell{font-size:10px;text-align:left}
+.mcol{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mcol input,.tcol input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:6px 8px}
+.mcol input:focus,.tcol input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(60,232,255,.18)}
+.step{display:flex;gap:6px;align-items:center}
+.step span{font-size:12px;color:var(--cyan);flex:0 0 auto}
+.addrow{display:flex;gap:6px;flex-wrap:wrap}
+.tcol{display:flex;flex-direction:column;gap:4px;position:relative}
+.tnote{font-size:12px;color:var(--muted)}
+.tnote.need{color:var(--warn);font-weight:600}
+.tcol input.need{border-color:var(--warn);background:var(--warn-bg)}
+.mact{display:flex;gap:2px}
+.linked .move input{background:transparent;border-style:dashed}
+.springs{position:absolute;top:100%;right:0;z-index:20;margin-top:4px;width:260px;background:var(--panel-2);border:1px solid var(--violet);border-radius:12px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 20px rgba(155,92,255,.3);display:flex;flex-direction:column;gap:8px}
+.springs .row{display:flex;flex-wrap:wrap;gap:4px}
+.springs .lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.sp-c{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:3px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.sp-c.on{border-color:var(--cyan);color:var(--cyan);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);margin-right:4px;vertical-align:-1px}
+.dot.W{background:#ffffff}.dot.B{background:#000}.dot.G{background:#8a8f93}.dot.R{background:#e0354a}
+.classpick{grid-column:1/-1}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs button{white-space:nowrap;flex:0 0 auto;border:0;background:transparent;padding:8px 14px;font-family:var(--f-display);font-size:14px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);text-shadow:0 0 10px rgba(255,63,164,.6)}
+.classtable tr.monthrow td{font-family:Audiowide,sans-serif;color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:14px;border-bottom:1px solid rgba(60,232,255,.35)}
+.classtable{overflow-x:auto}
+.iblocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.ib{border-left:3px solid var(--line);padding:6px 10px;background:rgba(20,10,43,.5);border-radius:0 8px 8px 0}
+.ib.core{border-color:var(--core)}.ib.legs{border-color:var(--legs)}.ib.obl{border-color:var(--obl)}.ib.arms{border-color:var(--arms)}
+.ib b{font-family:var(--f-display);font-weight:400;font-size:13px;letter-spacing:.04em}
+.ib ol{margin:4px 0 0;padding-left:20px;font-size:14px}
+.revcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:rgba(155,92,255,.06)}
+.revhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.revhead b{font-family:var(--f-display);font-weight:400;letter-spacing:.03em}
+.revhead .times{font-size:13px;color:var(--muted)}
+.stars{color:var(--core);letter-spacing:2px;text-shadow:0 0 8px rgba(255,210,94,.5)}
+.revtext{margin:8px 0;white-space:pre-wrap}
+.revfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.revfoot a{color:var(--cyan)}
+.tbadge{display:inline-block;min-width:18px;padding:1px 6px;margin-left:4px;border-radius:9px;background:var(--obl);color:#140a2b;font-family:var(--f-body,inherit);font-size:11px;text-shadow:none;vertical-align:1px}
+.rccard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.rccard.ok{border-color:var(--obl);background:rgba(77,255,176,.06)}
+.rccard.bad{border-color:var(--legs);background:rgba(255,93,122,.07)}
+.rccard p{margin:6px 0 0}
+.rchead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rchead b{font-family:var(--f-display);font-weight:400;letter-spacing:.03em}
+.rchead .times{font-size:13px;color:var(--muted)}
+.rclist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rclist li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rcpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-bottom:14px}
+.rcpick .rccross{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.rcpick .rccross input{width:auto;padding:0}
+@media (max-width:560px){.rcpick{grid-template-columns:1fr}}
+.rcres{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;margin:6px 0 12px;border:1px solid}
+.rcres b{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.04em}
+.rcres.wait{border-color:var(--line);background:rgba(155,92,255,.08)} .rcres.wait b{color:var(--muted)}
+.rcres.ok{border-color:var(--obl);background:rgba(77,255,176,.08)} .rcres.ok b{color:var(--obl)}
+.rcres.bad{border-color:var(--legs);background:rgba(255,93,122,.1)} .rcres.bad b{color:var(--legs)}
+.classtable table{width:100%;border-collapse:collapse;min-width:620px}
+.classtable a.pill{text-decoration:none}
+.classtable th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.classtable td{padding:8px;border-bottom:1px solid rgba(155,92,255,.18);vertical-align:middle}
+.classtable td b{font-family:var(--f-display);font-weight:400;letter-spacing:.03em}
+.classtable tr.past td{opacity:.55}
+.classtable .times{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.st{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pill.none{color:var(--warn)}
+.empty-note{font-size:14px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.dchip em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.reuse{border:1px solid var(--violet);border-radius:12px;padding:12px;background:rgba(155,92,255,.1);display:flex;flex-direction:column;gap:8px}
+.reuse .conf{display:flex;flex-direction:column;gap:4px;border-top:1px dashed var(--line);padding-top:8px}
+.reuse .conf input{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:6px 8px;width:100%}
+.reuse .conf input[type=checkbox]{width:auto;padding:0}
+.reuse .why{font-size:12px;color:var(--warn)}
+.datechips{display:flex;flex-wrap:wrap;gap:6px;text-transform:none;letter-spacing:0}
+.dchip{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:5px 10px;font-size:12px;color:var(--muted)}
+.dchip b{font-family:var(--f-display);font-weight:400;font-size:14px;color:var(--ink)}
+.dchip.on{border-color:var(--cyan);background:linear-gradient(135deg,rgba(60,232,255,.22),rgba(155,92,255,.28));box-shadow:0 0 12px rgba(60,232,255,.3)}
+.f .tnote{text-transform:none;letter-spacing:0;font-weight:400}
+.addblock{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.sortable-ghost{opacity:.35}
+.sortable-chosen{box-shadow:0 0 0 2px var(--cyan)}
+
+/* ---------- side ---------- */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px}
+.clock{font-family:var(--f-display);font-size:26px;letter-spacing:.03em;margin-top:4px}
+.clock.ok{color:var(--ok);text-shadow:0 0 12px rgba(77,255,176,.5)}
+.clock.bad{color:var(--warn);text-shadow:0 0 12px rgba(255,207,77,.4)}
+.timeline{display:flex;height:26px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin-top:8px}
+.tseg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent-ink);min-width:0;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(20,10,43,.7);font-variant-numeric:tabular-nums}
+.tseg.core{background:var(--core)}.tseg.legs{background:var(--legs)}.tseg.obl{background:var(--obl)}.tseg.arms{background:var(--arms)}.tseg.other{background:var(--muted)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;font-size:14px}
+.checks .i{font-weight:700;text-align:center}
+.checks .ok .i{color:var(--ok)}.checks .warn .i{color:var(--warn)}.checks .bad .i{color:var(--bad)}
+.sheetwrap{overflow-x:auto;margin-top:8px;border-radius:8px}
+/* the preview mirrors the real Google Sheet, so it keeps the sheet's own colors */
+table.sheet{border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;width:100%;min-width:320px;background:#fff;color:#111}
+.sheet th,.sheet td{border:1px solid #b7b7b7;padding:3px 6px;text-align:center;vertical-align:top}
+.sheet th{font-weight:700;border-bottom:3px solid #111}
+.sheet td.b{font-weight:700}
+.sheet tr.core td{background:#fff2cc}.sheet tr.legs td{background:#f4cccc}.sheet tr.obl td{background:#d9ead3}.sheet tr.arms td{background:#c9daf8}
+.sheet tr.first td{border-top:3px solid #111}
+.sheet td.empty{color:#b3261e;font-style:italic}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .row{display:flex;flex-wrap:wrap;gap:8px}
+.banner{border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px;border:1px solid currentColor}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.banner.ok{background:var(--ok-bg);color:var(--ok)}
+textarea{min-height:60px}
+.empty-state{padding:28px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.btn,.rchip{transition:border-color .15s,box-shadow .15s}}
+.sheet td.recap{text-align:left;font-size:11px;font-style:italic;background:#fff;color:#222}
+.musform{display:grid;gap:6px;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)}
+.musform b{font-size:12px;color:var(--ink)}
+.musadd{margin-left:6px}
+.heatwrap{background:#fff;border-radius:12px;padding:8px;margin:10px auto;max-width:260px}
+.heatwrap svg{width:100%;height:auto;display:block}
+.heattop{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px}
+.heattop li{display:flex;align-items:center;gap:6px}.hdot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.3)}
+/* ---------- modifications ---------- */
+.modchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.modchip{border:1px solid var(--line);background:var(--bg-2);border-radius:999px;padding:6px 14px;font-weight:600}
+.modchip[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:linear-gradient(90deg,rgba(255,63,164,.25),rgba(255,154,60,.2));box-shadow:0 0 14px rgba(255,63,164,.35)}
+.modh{font-size:18px;color:var(--accent-2);margin:4px 0 12px}
+.modcard{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.modcard h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.modcard ul{margin:0;padding-left:18px}.modcard li{margin:4px 0;line-height:1.45}.modcard p{margin:6px 0;line-height:1.45}
+.modcard.stop{border-color:var(--bad);background:var(--bad-bg)}.modcard.stop h4{color:var(--bad)}
+.modt{width:100%;border-collapse:collapse;min-width:0}.modt th,.modt td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+.modt th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.modt td:first-child{width:42%}
+.srcref{font-size:11px;color:var(--cyan);text-decoration:none;white-space:nowrap}.srcref.note{color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:0 4px}
+.modsrc{margin:0;padding-left:22px;font-size:13px}.modsrc a{color:var(--ink)}
+.modhub .classtable table{min-width:0}
+</style>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg id="skyline" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1>ROUTINE BUILDER</h1>
+    <p id="heroStudios">45 minutes</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tabClasses" data-view="classes" aria-selected="true">Classes</button>
+    <button type="button" role="tab" id="tabCreate" data-view="create" aria-selected="false">Create</button>
+    <button type="button" role="tab" id="tabReuse" data-view="reuse" aria-selected="false">Reuse check</button>
+    <button type="button" role="tab" id="tabReviews" data-view="reviews" aria-selected="false">Reviews</button>
+    <button type="button" role="tab" id="tabInspo" data-view="inspo" aria-selected="false">Inspo</button>
+    <button type="button" role="tab" id="tabMods" data-view="mods" aria-selected="false">Modifications</button>
+  </nav>
+  <div class="top">
+    <div class="status-line" id="saveState">Connecting…</div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" id="newBtn" type="button">New routine</button>
+    </div>
+  </div>
+  <div id="banner"></div>
+  <div class="routines" id="routineList" aria-label="Your routines" hidden></div>
+  <div id="main"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+(() => {
+"use strict";
+// =====================================================================
+// SETUP: edit this block for your studios. Nothing else needs changing.
+// Add one entry per studio you teach at: one studio, two, or more.
+// The key (e.g. studioA) is an internal id: short, no spaces, never
+// change it once you have saved routines. Your AI assistant can fill
+// this in for you (see AI-INSTRUCTIONS.md, "Setup interview").
+// Equipment a studio LACKS: any of "well","bungee","monorail",
+// "floorStrap","redCables","cables" (cables = soft warning).
+// =====================================================================
+const CONFIG = {
+  studios: {
+    studioA: { label:"Studio A", machine:"Mega Pro", colors:["W","B","G"], sheetId:"PASTE_STUDIO_A_SHEET_ID", address:"", lacks:[] },
+    studioB: { label:"Studio B", machine:"Mini Pro", colors:["W","B","G","R"], sheetId:"PASTE_STUDIO_B_SHEET_ID", address:"", lacks:["well","bungee","floorStrap","redCables","cables"] },
+  },
+  calendarGuest: "",          // optional: an email to invite to every "Teach @" event
+  builderUrl: "",             // optional: this page's link, put in calendar events
+  bookingSystem: "Booking site" // name of the studio booking/review site (e.g. Walla, Mariana Tek)
+};
+const SKEYS = Object.keys(CONFIG.studios);
+const PALETTE = ["var(--accent-2)","var(--cyan)","#f2c94c","#2fbf71","#ff8ad8","#9b8cff"];
+const perStudio = f => Object.fromEntries(SKEYS.map((k,i)=>[k,f(k,i)]));
+const othersOf = st => SKEYS.filter(k=>k!==st);
+const EQUIP = {
+  well:      l=>({re:/\bwells?\b/i, why:l+" has no well"}),
+  bungee:    l=>({re:/bungee/i, why:l+" has no bungee"}),
+  monorail:  l=>({re:/\bmono(rail)?\b/i, why:l+" has no monorail"}),
+  floorStrap:l=>({re:/floor strap|(?<!kneeling )side torso crunch/i, why:"Needs the floor strap, which "+l+" doesn't have"}),
+  redCables: l=>({re:/red cables?/i, why:l+" has no red cables"}),
+  cables:    l=>({re:/\bcables?\b/i, why:"Uses cables. Keep it only if "+l+" has these cables.", soft:true}),
+};
+// ---------- constants ----------
+const CLASS_MIN = 45;
+const TEMPLATES = {
+  standard: {label:"Standard", blocks:[["Core",5],["Left Leg",14],["Left Oblique",19],["Right Leg",28],["Right Oblique",33],["Arms",39],["Core",45]]},
+  singleTogether: {label:"Single arm, both sides together", blocks:[["Core",5],["Left Leg",14],["Left Oblique",19],["Left Arm",23],["Right Arm",27],["Right Leg",36],["Right Oblique",41],["Core",45]]},
+  singleSplit: {label:"Single arm, one per side", blocks:[["Core",5],["Left Leg",14],["Left Oblique",19],["Left Arm",23],["Right Leg",32],["Right Oblique",37],["Right Arm",41],["Core",45]]},
+};
+const BLOCK_NAMES = ["Core","Left Leg","Right Leg","Left Oblique","Right Oblique","Arms","Left Arm","Right Arm"];
+const PAIR = {"Right Leg":"Left Leg","Right Oblique":"Left Oblique","Right Arm":"Left Arm"};
+const STUDIOS = Object.fromEntries(Object.entries(CONFIG.studios).map(([k,v])=>[k,{label:v.label,machine:v.machine,colors:v.colors}]));
+const COLOR_NAMES = {W:"White",B:"Black",G:"Grey",R:"Red"};
+const COUNTS = ["1","2","3","1-2","2-3","3-4"];
+const MISSING = Object.fromEntries(Object.entries(CONFIG.studios).map(([k,v])=>[k,(v.lacks||[]).filter(x=>EQUIP[x]).map(x=>EQUIP[x](v.label))]));
+const ui = {reuse:null};
+try{ document.getElementById("heroStudios").textContent = "45 minutes · " + SKEYS.map(k=>STUDIOS[k].label).join(" + "); }catch(_){}
+try{ const css=document.createElement("style"); css.textContent=SKEYS.map((k,i)=>`.st.${k},.dchip em.${k}{color:${PALETTE[i%PALETTE.length]}}`).join(""); document.head.appendChild(css); }catch(_){}
+ui.target=null; // studio picked for "reuse at another studio"
+function perStudioPrefixed(pre,f){ return Object.fromEntries(SKEYS.map(k=>[pre+k,f(k)])); }
+function otherOf(r){ const o=othersOf(r.studio); return o.includes(ui.target)?ui.target:(o[0]||null); }
+const DEFAULT_DUR = {core:5,legs:9,obl:5,arms:4,other:5};
+const kindOf = n => /core/i.test(n)?"core":/leg/i.test(n)?"legs":/obliq/i.test(n)?"obl":/arm/i.test(n)?"arms":"other";
+const minPerMove = k => k==="legs" ? 2 : 1;   // the instructor's rule: leg moves at least 2 min, everything else at least 1 min
+const uid = () => Math.random().toString(36).slice(2,10);
+const norm = s => String(s||"").toLowerCase().replace(/-->/g,"->").replace(/\s+/g," ").trim();
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- state ----------
+// Live tab names read straight from each studio's Google Sheet through the viewer's Google Sheets connector.
+const SHEET_IDS = perStudio(k=>CONFIG.studios[k].sheetId);
+let sheetTabs = perStudio(()=>null);   // Set of "M/D" dates that have a tab, once read
+let sheetState = {status:"idle", at:null, msg:""};
+let mcpApi = null;
+function dateParts(str){ return String(str||"").match(/\d{1,2}\/\d{1,2}/g)||[]; } // tab names may carry extras like a ★ for a well-liked class
+function splitTitles(titles){ const t=new Set(); titles.forEach(x=>dateParts(x).forEach(y=>t.add(y))); return t; }
+function sheetTitlesFrom(res){ let p=res&&res.payload; if(typeof p==="string"){ try{ p=JSON.parse(p); }catch(_){ p=null; } }
+  const sh = p && (p.sheets || (p.content&&p.content.sheets) || (p.spreadsheet&&p.spreadsheet.sheets));
+  return Array.isArray(sh) ? sh.map(x=>x&&x.properties&&x.properties.title).filter(Boolean) : null; }
+function sheetsChanged(){ const busy=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#main input,#main textarea,#main select"); if(view==="classes"||!busy) render(); }
+function sheetInput(st){ return {spreadsheetId:SHEET_IDS[st], fields:["sheets.properties.title","sheets.properties.sheetId"]}; }
+function sheetGidsFrom(res){ let p=res&&res.payload; if(typeof p==="string"){ try{ p=JSON.parse(p); }catch(_){ p=null; } }
+  const sh = p && (p.sheets || (p.content&&p.content.sheets) || (p.spreadsheet&&p.spreadsheet.sheets)); const m={};
+  (Array.isArray(sh)?sh:[]).forEach(x=>{ const pr=x&&x.properties; if(!pr||pr.sheetId==null) return; dateParts(pr.title).forEach(y=>{ if(y){ m[y]=pr.sheetId; (m.__titles=m.__titles||{})[y]=pr.title; } }); }); return m; }
+function onSheetResult(st,res){ const titles=sheetTitlesFrom(res); if(!titles){ sheetState={status:"error",at:sheetState.at,msg:"The sheet answered in a shape this page didn't expect."}; sheetsChanged(); return; }
+  sheetTabs[st]=splitTitles(titles); sheetGids[st]=sheetGidsFrom(res); sheetTitleOf[st]=sheetGids[st].__titles||{}; delete sheetGids[st].__titles; const at=(res.cache&&res.cache.storedAt)||Date.now(); sheetState={status:"ok",at,msg:""}; sheetsChanged(); }
+function onSheetError(err){ const c=err&&err.code;
+  const msg = c==="not_in_manifest"||c==="not_granted" ? "Sheet check is turned off for this page."
+    : c==="approval_required" ? "Sheet check needs your OK."
+    : c==="needs_reauth" ? "Reconnect Google Sheets in claude.ai Settings → Connectors."
+    : c==="server_not_connected" ? "Add Google Sheets in claude.ai Settings → Connectors."
+    : "Couldn't read your sheets just now.";
+  sheetState={status:"error",at:sheetState.at,msg,code:c}; sheetsChanged(); }
+async function checkSheets(){ if(!mcpApi) return; sheetState={...sheetState,status:"checking"}; sheetsChanged();
+  for(const st of Object.keys(SHEET_IDS)){ try{ onSheetResult(st, await mcpApi.callTool("Google Sheets","get_spreadsheet",sheetInput(st),{cache:{refresh:true,staleTime:60000,gcTime:600000}})); }catch(e){ onSheetError(e); return; } }
+  Object.keys(SHEET_IDS).forEach(st=>{ try{ mcpApi.watchTool("Google Sheets","get_spreadsheet",sheetInput(st),ev=>{ if(ev.type==="data") onSheetResult(st,ev.result); else if(!sheetTabs[st]) onSheetError(ev.error); },{cache:{staleTime:60000,gcTime:600000},refetchInterval:120000}); }catch(_){} });
+}
+async function startSheetCheck(){ try{ mcpApi = window.claude&&window.claude.use ? await window.claude.use("mcp") : null; }catch(_){ mcpApi=null; }
+  if(!mcpApi){ sheetState={status:"off",at:null,msg:""}; return; } checkSheets(); loadCal(false).then(watchCal); }
+function sheetDates(studio){ return sheetTabs[studio]; }
+function sheetNoteHTML(){
+  if(sheetState.status==="ok"&&sheetState.at) return `Sheets checked ${esc(new Date(sheetState.at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))}`;
+  if(sheetState.status==="checking") return "Checking your sheets…";
+  if(sheetState.status==="error") return `${esc(sheetState.msg)} <button type="button" class="btn small" id="sheetRetry">Check sheets</button>`;
+  return "Sheet tabs come from Claude's last update";
+}
+// ---------- Google Calendar: one "Teach @ <Studio>" event per studio per day ----------
+const CAL="Google Calendar";
+const STUDIO_ADDR=perStudio(k=>CONFIG.studios[k].address||"");
+const CAL_GUEST=String(CONFIG.calendarGuest||"").toLowerCase();
+const CLASS_LEN=45;
+const BUILDER_URL=CONFIG.builderUrl||"";
+let sheetGids=perStudio(()=>({})), sheetTitleOf=perStudio(()=>({}));
+const DSPLIT=/\s*(?:&|,)\s*/;  // tab names join dates with " & " (older ones may use ",")
+let calEvents=null, calState={status:"idle",msg:""}, calBusy={}, calRows={};
+function errMsg(err,name){ const c=err&&err.code;
+  return c==="not_in_manifest"||c==="not_granted" ? `${name} is turned off for this page.`
+    : c==="approval_required" ? `${name} needs your OK.`
+    : c==="needs_reauth" ? `Reconnect ${name} in claude.ai Settings → Connectors.`
+    : c==="server_not_connected" ? `Add ${name} in claude.ai Settings → Connectors.`
+    : c==="tool_error" ? `${name} refused: ${String(err.message||"").slice(0,140)}`
+    : `Couldn't reach ${name} just now.`; }
+function parseClock(t){ const m=String(t).trim().match(/^(\d{1,2}):(\d{2})\s*([AaPp])\.?\s*[Mm]\.?$/); if(!m) return null; let h=+m[1]%12; if(/p/i.test(m[3])) h+=12; return h*60+(+m[2]); }
+function pad2(n){ return String(n).padStart(2,"0"); }
+function ymd(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+function isoLocal(d,mins){ return `${ymd(d)}T${pad2(Math.floor(mins/60))}:${pad2(mins%60)}:00`; }
+function calInput(){ const n=new Date(); return {startTime:isoLocal(new Date(n.getFullYear(),n.getMonth(),1),0), endTime:isoLocal(new Date(n.getFullYear(),n.getMonth()+2,1),0), fullText:"Teach @", orderBy:"startTime", pageSize:250}; }
+function onCalResult(res){ let p=res&&res.payload; if(typeof p==="string"){ try{ p=JSON.parse(p); }catch(_){ p=null; } }
+  if(!p||typeof p!=="object"){ calState={status:"error",msg:"Google Calendar answered in a shape this page didn't expect."}; sheetsChanged(); return; }
+  const ev=p.events||(p.content&&p.content.events)||[];
+  calEvents=(Array.isArray(ev)?ev:[]).filter(e=>e&&e.status!=="cancelled"&&/^\s*teach\s*@/i.test(e.summary||""));
+  calState={status:"ok",at:(res.cache&&res.cache.storedAt)||Date.now()}; sheetsChanged(); }
+async function loadCal(refresh){ if(!mcpApi) return;
+  try{ onCalResult(await mcpApi.callTool(CAL,"list_events",calInput(),{cache:{refresh:!!refresh,staleTime:60000,gcTime:600000}})); }
+  catch(e){ calState={status:"error",msg:errMsg(e,"Google Calendar")}; sheetsChanged(); } }
+function watchCal(){ if(!mcpApi) return; try{ mcpApi.watchTool(CAL,"list_events",calInput(),ev=>{ if(ev.type==="data") onCalResult(ev.result); },{cache:{staleTime:60000,gcTime:600000},refetchInterval:300000}); }catch(_){} }
+function calPlan(x){ const ts=[...x.times].map(t=>({t,m:parseClock(t)})).filter(o=>o.m!=null).sort((a,b)=>a.m-b.m); if(!ts.length) return null;
+  const gid=sheetGids[x.studio]&&sheetGids[x.studio][x.date];
+  const link = gid!=null ? `https://docs.google.com/spreadsheets/d/${SHEET_IDS[x.studio]}/edit#gid=${gid}` : BUILDER_URL;
+  return {summary:"Teach @ "+STUDIOS[x.studio].label, location:STUDIO_ADDR[x.studio],
+    description:`Classes: ${ts.map(o=>o.t).join(", ")}\nRoutine: ${link}`, startTime:isoLocal(x.d,ts[0].m), endTime:isoLocal(x.d,ts[ts.length-1].m+CLASS_LEN), link}; }
+function calStatus(x){ if(!calEvents) return null; const lbl=STUDIOS[x.studio].label.toLowerCase(), day=ymd(x.d);
+  const evs=calEvents.filter(e=>String(e.summary||"").toLowerCase().includes(lbl) && String((e.start&&(e.start.dateTime||e.start.date))||"").slice(0,10)===day);
+  const plan=calPlan(x); if(!evs.length) return {k:"add",evs,plan};
+  if(evs.length>1) return {k:"combine",evs,plan};
+  const e=evs[0], st=String(e.start&&e.start.dateTime||"").slice(0,19), en=String(e.end&&e.end.dateTime||"").slice(0,19);
+  const guest=(e.attendees||[]).some(a=>String(a.email||"").toLowerCase()===CAL_GUEST);
+  const ok = !plan || (st===plan.startTime && en===plan.endTime && String(e.description||"").includes(plan.link) && String(e.location||"").trim()===plan.location && guest && (e.summary||"").trim()===plan.summary);
+  return {k:ok?"ok":"update",evs,plan,e,guest}; }
+async function calApply(key){ const x=calRows[key]; if(!x||!mcpApi||calBusy[key]) return; const c=calStatus(x); if(!c||!c.plan||c.k==="ok") return;
+  const {link,...f}=c.plan; calBusy[key]=true; sheetsChanged();
+  try{
+    if(c.k==="add") await mcpApi.callTool(CAL,"create_event",{...f, attendees:[{email:CAL_GUEST}]});
+    else { const [keep,...extra]=c.evs; const has=(keep.attendees||[]).some(a=>String(a.email||"").toLowerCase()===CAL_GUEST);
+      await mcpApi.callTool(CAL,"update_event",{eventId:keep.id, ...f, ...(has?{}:{addedAttendees:[{email:CAL_GUEST}]})});
+      for(const e of extra) await mcpApi.callTool(CAL,"delete_event",{eventId:e.id}); }
+    calState={...calState,msg:""};
+  }catch(e){ calState={status:"error",msg:errMsg(e,"Google Calendar")}; }
+  calBusy[key]=false; await loadCal(true); }
+function calCell(x,past){ const c=calStatus(x); if(!c) return `<span class="muted">—</span>`;
+  const okLink=c.e&&/^https:\/\//.test(c.e.htmlLink||"") ? c.e.htmlLink : "";
+  if(c.k==="ok") return okLink ? `<a class="pill added" href="${esc(okLink)}" target="_blank" rel="noopener">On calendar</a>` : `<span class="pill added">On calendar</span>`;
+  if(past) return c.k==="add" ? `<span class="muted">—</span>` : `<span class="pill added">On calendar</span>`;
+  const key=x.studio+"|"+x.date; if(calBusy[key]) return `<span class="muted">Saving…</span>`;
+  if(!c.plan) return `<span class="muted">No class times</span>`;
+  const lbl = c.k==="add" ? "Add" : c.k==="combine" ? `Combine ${c.evs.length}` : "Update";
+  const tip = c.k==="add" ? `Add ${c.plan.summary}, ${c.plan.startTime.slice(11,16)} to ${c.plan.endTime.slice(11,16)}` : c.k==="combine" ? `Merge ${c.evs.length} events into one` : "Bring the event in line with your classes, location, routine link and guest";
+  return `<button type="button" class="btn small${c.k==="add"?"":" primary"}" data-cal="${esc(key)}" title="${esc(tip)}">${lbl}</button>`; }
+function calNoteHTML(){
+  if(calState.status==="error") return `${esc(calState.msg)} <button type="button" class="btn small" id="calRetry">Check calendar</button>`;
+  if(calState.status==="ok"&&calState.at) return `Calendar checked ${esc(new Date(calState.at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))}`;
+  return mcpApi ? "Checking your calendar…" : "";
+}
+let inspo = {}; let inspoOpen = null;
+let reviews = {}; let revFilter = "all";
+let rosters = {};      // rosters/<studio>-<YYYY-MM-DD>-<HHMM> and rosters/_repeats, written by Claude from the booking sites
+let rc = {a:"", b:"", cross:false};
+let schedule = null;   // schedule/assigned doc, refreshed weekly by Claude from the studio schedules
+let db = null, routines = {}, libs = perStudio(()=>null), currentId = null, saveTimer = null, openSprings = null, sortables = [];
+const $ = s => document.querySelector(s);
+
+function setSave(t){ $("#saveState").textContent = t; }
+function banner(html, kind){ $("#banner").innerHTML = html ? `<div class="banner ${kind||"warn"}">${html}</div>` : ""; }
+
+// ---------- library lookups ----------
+// ---------- Move names: one move per name, everything else is a variation (2026-12-02) ----------
+const NAME_FIXES = [[/\bwheebarrow\b/ig,"Wheelbarrow"],[/\bcurnch\b/ig,"Crunch"],[/\bforeams?\b/ig,"Forearm"],[/\bnews paper\b/ig,"Newspaper"],
+  [/\bsexyback\b/ig,"Sexy Back"],[/\bbird ?dog\b/ig,"Bird Dog"],[/\bcurtsy\b/ig,"Curtsy"],[/\bsngle\b/ig,"Single"],[/\breverse\b/ig,"R"],[/\bgiant\b/ig,"G"],[/\bup and downs?\b/ig,"Up & Downs"]];
+const SMALL = new Set(["a","an","and","or","to","on","of","the","with","w/","into","in","at","by","for","up"]);
+function titleCase(s){ return s.split(" ").map((w,i)=>{ const lw=w.toLowerCase(); if(i>0&&SMALL.has(lw)) return lw; if(/^[A-Z0-9]{1,3}$/.test(w)&&w.length<=2) return w; return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase(); }).join(" "); }
+function tidy(s){ let t=String(s||"").replace(/\s+/g," ").trim(); NAME_FIXES.forEach(([re,v])=>t=t.replace(re,v)); return t; }
+function splitTop(s, inner){ // split on flow / add separators outside parentheses
+  const out=[]; let depth=0, cur="";
+  const SEP= inner ? /^(\s*(?:-{1,2}>|>|\+|,)\s*)/ : /^(\s*(?:-{1,2}>|>|\+|,)\s*|\s+(?:into|then|and|w\/|with)\s+)/i;
+  for(let i=0;i<s.length;){ const ch=s[i];
+    if(ch==="("){depth++; cur+=ch; i++; continue;} if(ch===")"){depth=Math.max(0,depth-1); cur+=ch; i++; continue;}
+    if(depth===0){ const m=s.slice(i).match(SEP); if(m){ out.push(cur); cur=""; i+=m[0].length; continue; } }
+    cur+=ch; i++; }
+  out.push(cur); return out.map(x=>x.trim()).filter(Boolean);
+}
+function parseMoveName(raw){
+  let s=tidy(raw); const vars=[];
+  if(!s) return {name:"", variations:[]};
+  // "Combo (A + B)" -> A + B
+  const combo=s.match(/^combo\s*\((.+)\)$/i); if(combo) s=combo[1];
+  // side labels belong to the block, not the move
+  s=s.replace(/\s+(left|right)( leg| arm| side)?$/i,"");
+  const parts=splitTop(s);
+  let name=parts.shift()||"";
+  // parenthesised text on the name itself is a variation: "Elevator Lunge (start w/ hold)"
+  const takeParens=x=>{ const i=x.indexOf("("), j=x.lastIndexOf(")"); if(i>0&&j>i){ const inner=x.slice(i+1,j).trim(); const rest=(x.slice(0,i)+" "+x.slice(j+1)).replace(/\s+/g," ").trim(); return [rest, inner]; } return [x,null]; };
+  let inner; [name,inner]=takeParens(name); if(inner) vars.push(...(/^pregnancy alt/i.test(inner)?[inner]:splitTop(inner,true)));
+  parts.forEach(p=>{ const [a,b]=takeParens(p); if(a) vars.push(a); if(b) vars.push(...splitTop(b,true)); });
+  { const o=name.match(/\s+or\s+(.+)$/i); if(o){ name=name.slice(0,o.index); vars.push("or "+o[1]); } }
+  // trailing "x2" and a trailing word "Combo" are not part of the move name
+  const rep=name.match(/\s+(x\d+)$/i); if(rep){ name=name.slice(0,rep.index); vars.push(rep[1].toLowerCase()); }
+  name=name.replace(/\s+combo$/i,"").trim();
+  const fix=x=>/[a-z]/.test(x)&&x===x.toLowerCase()||/[A-Z]{2}[a-z]|[a-z][A-Z]/.test(x) ? titleCase(x) : x;
+  return {name:fix(name), variations:vars.map(v=>fix(v.replace(/\s+combo$/i,"").trim())).filter(v=>v&&v.toLowerCase()!==name.toLowerCase())};
+}
+function moveKey(n){ return String(n||"").toLowerCase().replace(/\s+/g," ").trim(); }
+function useTime(u){ const md=dateParts(u&&u.date)[0]; const d=md?mdToDate(md):null; return d?d.getTime():0; }
+// Index by the clean full move ("Saw + Kneeling Crunch") and by the base move ("Saw"), merging every spelling's uses, newest first.
+function libIndex(studio){
+  const l = libs[studio]; if(!l) return null;
+  if(!l._idx){ const idx=new Map(); const put=(k,name,uses)=>{ const e=idx.get(k)||{key:k,name,uses:[]}; e.uses=e.uses.concat(uses||[]); idx.set(k,e); };
+    const vars=new Map();
+    (l.moves||[]).forEach(m=>{ const p=parseMoveName(m.name); const full=[p.name,...p.variations].join(" + ");
+      put("full:"+moveKey(full), full, m.uses); put("base:"+moveKey(p.name), p.name, m.uses);
+      p.variations.forEach(v=>vars.set(moveKey(v), v)); });
+    idx.forEach(e=>e.uses.sort((a,b)=>useTime(b)-useTime(a)));
+    l._idx=idx; l._vars=[...vars.values()].sort((a,b)=>a.localeCompare(b)); }
+  return l._idx;
+}
+function lastTension(studio, name, base){
+  const idx = libIndex(studio); if(!idx) return null;
+  const m = idx.get((base?"base:":"full:")+moveKey(name)); if(!m) return null;
+  const uses = (m.uses||[]).filter(u=>!/audition/i.test(u.date||""));   // audition tabs use different springs
+  const u = uses.find(u=>u.tension && u.tension.trim());
+  return u ? {tension:tCode(u.tension), date:u.date, all:uses.filter(x=>x.tension)} : {tension:"", date:null, all:[]};
+}
+// Old tabs sometimes spell springs out ("1 Black"); the sheet uses letter codes ("1B").
+function tCode(t){ return String(t||"").replace(/(\d+)\s*(black|white|gr[ae]y|red)\b/gi,(m,n,c)=>n+({black:"B",white:"W",grey:"G",gray:"G",red:"R"})[c.toLowerCase()]); }
+// ---------- Target muscles: one line per move, from the movement pattern. Lagree-specific moves Claude can't verify stay unmapped. ----------
+// [pattern, primary, secondary, note]. Order matters: specific patterns first. Each part of a combo ("A --> B", "A + B") uses its first match.
+const MUSCLE_RULES = [
+  [/dancing bear|ferris ?wheel|bearis|side wheelbarrow|lat push/i, null, null, ""],
+  [/knee-to-elbow|knee to elbow/i, ["Abs","Obliques"], ["Hip flexors"], "Knee drives toward the elbow"],
+  [/sexy back/i, ["Triceps","Rear delts"], [], "Lagree Academy: triceps, rear delts"],
+  [/chest opener/i, ["Shoulders"], ["Triceps","Upper back"], "Lagree Academy: shoulders; triceps and back assist"],
+  [/news ?paper/i, ["Rear delts","Shoulders"], ["Triceps"], "Lagree Academy: shoulders and rear delts; triceps and back assist"],
+  [/upper lift/i, ["Chest"], ["Shoulders","Biceps"], "Lagree Academy: chest; shoulders, biceps, abs assist"],
+  [/soul train/i, ["Obliques","Abs"], [], "Lagree Academy: obliques and abs"],
+  [/(\bR\b|reverse).*froggy/i, ["Glute max"], ["Abs","Triceps"], "Lagree Academy (R Froggy Kick): glutes; abs, triceps, shoulders assist"],
+  [/froggy/i, ["Obliques"], ["Glute max","Hamstrings"], "Lagree Academy (Froggy Kicks, obliques series)"],
+  [/spider kick/i, ["Glute max"], ["Hamstrings","Abs"], "Lagree Academy: glutes; hamstrings, abs, triceps, shoulders assist"],
+  [/bungee kick/i, ["Glute max"], ["Hamstrings","Abs"], "Lagree Academy (R Bungee Kick)"],
+  [/twist(ed)?.*catfish/i, ["Obliques"], ["Abs","Shoulders"], "Twisted version of the Catfish (plank series); rotation adds the obliques"],
+  [/catfish/i, ["Abs"], ["Shoulders","Triceps"], "Lagree Academy lists triceps, shoulders, lats, abs (plank series)"],
+  [/front (shoulder )?raise/i, ["Front delts"], ["Side delts"], "Lift with the delts, not a shrug"],
+  [/lat(eral)? raise/i, ["Side delts"], ["Front delts","Upper traps"], "Lead with the elbows; no shrug"],
+  [/shoulder raise/i, ["Front delts","Side delts"], ["Upper traps"], "Lift with the delts, not a shrug"],
+  [/arm circles?/i, ["Side delts"], ["Front delts","Rear delts"], "Keep the shoulders down, away from the ears"],
+  [/side lying leg lifts?/i, ["Glute medius"], [], ""],
+  [/bird ?dog crunch/i, ["Abs"], ["Glute max","Front delts"], ""],
+  [/twist(ed)?\s*(r\s*)?(saw|kneeling crunch|wheelbarrow|bear|plank to pike)|reverse twisted|twisted (r )?bear/i, ["Obliques"], ["Abs","Shoulders"], "Rotation comes from the waist, not the hips"],
+  [/side plank.*cable crunch|side plank cable crunch/i, ["Obliques"], ["Shoulders"], ""],
+  [/side plank|hip dips/i, ["Obliques"], ["Glute medius","Shoulders"], "Keep hips stacked and lifted"],
+  [/side (kneeling )?(torso )?crunch|side torso reach|side kneeling crunch/i, ["Obliques"], ["Abs"], ""],
+  [/torso twist|static twists?|french twist|well twist|twister|corkscrew/i, ["Obliques"], ["Abs"], "Rotate from the ribs; keep hips square"],
+  [/mermaid/i, ["Obliques"], ["Lats"], "Side bend: lengthen before you crunch"],
+  [/scrambled eggs?|scramble egg/i, ["Obliques"], ["Glute max","Hamstrings"], "Lagree Academy: obliques; glutes, hamstrings assist"],
+  [/single leg(ged)? bear/i, ["Abs","Obliques"], ["Glute max"], "Hips stay square as the leg lifts"],
+  [/plank to pike|\bpike\b/i, ["Abs"], ["Shoulders","Hip flexors"], "Lift with the lower abs, not momentum"],
+  [/up (and|&) downs?/i, ["Abs"], ["Triceps","Shoulders"], "Keep hips from rocking side to side"],
+  [/push ?ups?/i, ["Chest"], ["Triceps","Front delts"], ""],
+  [/forearm saw|\bsaw\b/i, ["Abs"], ["Front delts","Lats"], "Ribs down, keep a long plank"],
+  [/kneeling crunch|knee strap crunch/i, ["Abs"], ["Hip flexors","Shoulders"], "Round the spine to pull the knees in"],
+  [/straight arm crunch/i, ["Abs"], ["Lats"], ""],
+  [/bungee crunch|super cru?nch|super curnch|\bcrunch(es)?\b|crunch arm pulse/i, ["Abs"], [], ""],
+  [/leg (lifts|extensions?|raises?)|scissor|flutter/i, ["Lower abs"], ["Hip flexors"], "Press the low back down"],
+  [/shoulder taps/i, ["Abs"], ["Shoulders"], "Resist rotation; hips stay level"],
+  [/climbers/i, ["Abs"], ["Hip flexors","Shoulders"], ""],
+  [/wheel ?barrow|wheebarrow/i, ["Abs"], ["Shoulders"], ""],
+  [/\bbear\b/i, ["Abs"], ["Shoulders","Hip flexors"], "Knees hover; core does the work"],
+  [/plank hold|plank walk|forearm plank|plank\b/i, ["Abs"], ["Shoulders"], ""],
+  [/bridges?/i, ["Glute max"], ["Hamstrings"], ""],
+  [/burpees?/i, ["Quads","Chest"], ["Abs"], "Cardio burst"],
+  [/deadlift|good ?mornings?|hinge/i, ["Hamstrings","Glute max"], ["Lower back"], "Hinge at the hips, flat back"],
+  [/curtsy lunge/i, ["Glute medius","Quads"], ["Adductors"], ""],
+  [/floor lunge/i, ["Hamstrings","Glute max"], ["Quads"], "Lagree Academy: hamstrings, glutes; quads, abs assist"],
+  [/lunge|\b(heavy )?elevator\b|escalator/i, ["Hamstrings","Glute max"], ["Quads"], "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle"],
+  [/single leg squat|split squat/i, ["Quads","Glute max"], ["Glute medius"], "Balance challenge"],
+  [/side (rail )?squat|well squat|\bsquats?\b/i, ["Quads","Glute max"], ["Adductors"], ""],
+  [/skat(er|ing)/i, ["Glute medius","Glute max"], ["Quads","Hamstrings"], "Lagree Academy: abductors (side glute), glutes; quads, hamstrings assist"],
+  [/inner thighs?/i, ["Adductors"], ["Glute max"], "Lagree Academy: adductors, glutes"],
+  [/outer thighs?|outer thigh press/i, ["Glute medius"], ["Glute max"], "Upper glute fibers help lift the leg out"],
+  [/hamstring curl/i, ["Hamstrings","Glute max"], ["Calves"], "Lagree Academy: hamstrings, glutes; calves (gastrocnemius) assist"],
+  [/donkey kick/i, ["Glute max"], ["Hamstrings","Abs"], "Squeeze the glute at the top"],
+  [/side (lying )?leg press|lying side leg press|side side leg press/i, ["Glutes"], [], "Lagree Academy: glutes"],
+  [/psoas stretch|hip flexor stretch/i, ["Hip flexors (stretch)"], [], "Mobility, not strength"],
+  [/chest fly/i, ["Chest"], ["Front delts"], ""],
+  [/hammer curl/i, ["Biceps"], ["Forearms"], ""],
+  [/curl/i, ["Biceps"], [], "Elbows stay pinned"],
+  [/tricep (dips?)|tricep dips|seated tricep dips/i, ["Triceps"], ["Chest","Front delts"], ""],
+  [/tricep/i, ["Triceps"], [], ""],
+  [/rear delt fly/i, ["Rear delts"], ["Mid back"], "Squeeze the shoulder blades together"],
+  [/shoulder press/i, ["Front delts","Side delts"], ["Triceps"], ""],
+  [/chest press/i, ["Chest"], ["Triceps","Front delts"], ""],
+  [/front (shoulder )?raise/i, ["Front delts"], [], ""],
+  [/lat(eral)? raise/i, ["Side delts"], [], ""],
+  [/high pull/i, ["Upper traps","Side delts"], ["Biceps"], ""],
+  [/\brows?\b/i, ["Lats","Mid back"], ["Rear delts"], "Squeeze shoulder blades together; biceps help too"],
+  [/lat pull|carriage (lat )?pull|lying lat pull/i, ["Lats"], ["Biceps"], ""],
+  [/draw the sword/i, ["Rear delts","Side delts"], ["Mid back"], "Diagonal pull across the body"],
+];
+let customMus = {}; // muscles/custom.map: the instructor's own mapping for moves the rules don't cover, keyed by moveKey
+function musclePart(part){
+  const p=String(part||"").replace(/\(\s*pregnancy[^)]*\)/ig,"").trim(); if(!p) return null;
+  const c=customMus[moveKey(p)]||customMus[moveKey(tidy(p))]; if(c&&Array.isArray(c.pri)&&c.pri.length) return {pri:c.pri, sec:c.sec||[], note:c.note||""};
+  const q=p.replace(/\bR\b/g,"Reverse").replace(/\bG\b/g,"Giant"); // rules are written with the long words
+  for(const t of (q===p?[p]:[p,q])) for(const [re,pri,sec,note] of MUSCLE_RULES) if(re.test(t)) return pri ? {pri,sec,note} : null;
+  return null;
+}
+function muscleFor(name){
+  const n=String(name||"").replace(/\(([^)]*knee to elbow[^)]*)\)/ig," knee-to-elbow ").replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim(); if(!n) return null;
+  const parts=n.split(/\s*(?:-{1,2}>|>|\+|\binto\b|\bthen\b|,)\s*/i).filter(x=>x&&!/^(variations?|(toe )?taps?|hold|continue|combo|x\d)$/i.test(x.trim()));
+  const hits=parts.map(musclePart); if(hits.every(h=>!h)) return null;
+  const pri=[], sec=[], notes=[];
+  hits.forEach(h=>{ if(!h) return; h.pri.forEach(x=>{ if(!pri.includes(x)) pri.push(x); }); if(h.note&&!notes.includes(h.note)) notes.push(h.note); });
+  hits.forEach(h=>{ if(!h) return; h.sec.forEach(x=>{ if(!pri.includes(x)&&!sec.includes(x)) sec.push(x); }); });
+  const P=pri.slice(0,3), S=sec.slice(0,Math.max(0,3-P.length));
+  const partial=hits.some(h=>!h);
+  return {pri:P, sec:S, note:notes.slice(0,1).join(""), partial};
+}
+function muscleText(name){ const m=muscleFor(name); if(!m) return "";
+  return [`Primary: ${m.pri.join(", ")}`, m.sec.length?`Secondary: ${m.sec.join(", ")}`:"", m.note, m.partial?"some parts not mapped yet":""].filter(Boolean).join(" · "); }
+
+// ---------- Muscle heat map (2026-12-02): red = most worked in this class, green = least / not worked ----------
+// Load per move = its share of the block's minutes. Primary muscles get the full share, secondary half. Stretches count as no load.
+// Body model: muscle polygons from react-body-highlighter 2.0.5 (MIT License, (c) 2020 GV79), viewBox 0 0 100 200 per view.
+const BODY_MODEL = {"f":[["chest",["51.8367347 41.6326531 51.0204082 55.1020408 57.9591837 57.9591837 67.755102 55.5102041 70.6122449 47.3469388 62.0408163 41.6326531","29.7959184 46.5306122 31.4285714 55.5102041 40.8163265 57.9591837 48.1632653 55.1020408 47.755102 42.0408163 37.5510204 42.0408163"]],["obliques",["68.5714286 63.2653061 67.3469388 57.1428571 58.7755102 59.5918367 60 64.0816327 60.4081633 83.2653061 65.7142857 78.7755102 66.5306122 69.7959184","33.877551 78.3673469 33.0612245 71.8367347 31.0204082 63.2653061 32.244898 57.1428571 40.8163265 59.1836735 39.1836735 63.2653061 39.1836735 83.6734694"]],["abs",["56.3265306 59.1836735 57.9591837 64.0816327 58.3673469 77.9591837 58.3673469 92.6530612 56.3265306 98.3673469 55.1020408 104.081633 51.4285714 107.755102 51.0204082 84.4897959 50.6122449 67.3469388 51.0204082 57.1428571","43.6734694 58.7755102 48.5714286 57.1428571 48.9795918 67.3469388 48.5714286 84.4897959 48.1632653 107.346939 44.4897959 103.673469 40.8163265 91.4285714 40.8163265 78.3673469 41.2244898 64.4897959"]],["biceps",["16.7346939 68.1632653 17.9591837 71.4285714 22.8571429 66.122449 28.9795918 53.877551 27.755102 49.3877551 20.4081633 55.9183673","71.4285714 49.3877551 70.2040816 54.6938776 76.3265306 66.122449 81.6326531 71.8367347 82.8571429 68.9795918 78.7755102 55.5102041"]],["triceps",["69.3877551 55.5102041 69.3877551 61.6326531 75.9183673 72.6530612 77.5510204 70.2040816 75.5102041 67.3469388","22.4489796 69.3877551 29.7959184 55.5102041 29.7959184 60.8163265 22.8571429 73.0612245"]],["neck",["55.5102041 23.6734694 50.6122449 33.4693878 50.6122449 39.1836735 61.6326531 40 70.6122449 44.8979592 69.3877551 36.7346939 63.2653061 35.1020408 58.3673469 30.6122449","28.9795918 44.8979592 30.2040816 37.1428571 36.3265306 35.1020408 41.2244898 30.2040816 44.4897959 24.4897959 48.9795918 33.877551 48.5714286 39.1836735 37.9591837 39.5918367"]],["front_deltoids",["78.3673469 53.0612245 79.5918367 47.755102 79.1836735 41.2244898 75.9183673 37.9591837 71.0204082 36.3265306 72.244898 42.8571429 71.4285714 47.3469388","28.1632653 47.3469388 21.2244898 53.0612245 20 47.755102 20.4081633 40.8163265 24.4897959 37.1428571 28.5714286 37.1428571 26.9387755 43.2653061"]],["head",["42.4489796 2.85714286 40 11.8367347 42.0408163 19.5918367 46.122449 23.2653061 49.7959184 25.3061224 54.6938776 22.4489796 57.5510204 19.1836735 59.1836735 10.2040816 57.1428571 2.44897959 49.7959184 0"]],["abductors",["52.6530612 110.204082 54.2857143 124.897959 60 110.204082 62.0408163 100 64.8979592 94.2857143 60 92.6530612 56.7346939 104.489796","47.755102 110.612245 44.8979592 125.306122 42.0408163 115.918367 40.4081633 113.061224 39.5918367 107.346939 37.9591837 102.44898 34.6938776 93.877551 39.5918367 92.244898 41.6326531 99.1836735 43.6734694 105.306122"]],["quadriceps",["34.6938776 98.7755102 37.1428571 108.163265 37.1428571 127.755102 34.2857143 137.142857 31.0204082 132.653061 29.3877551 120 28.1632653 111.428571 29.3877551 100.816327 32.244898 94.6938776","63.2653061 105.714286 64.4897959 100 66.9387755 94.6938776 70.2040816 101.22449 71.0204082 111.836735 68.1632653 133.061224 65.3061224 137.55102 62.4489796 128.571429 62.0408163 111.428571","38.7755102 129.387755 38.3673469 112.244898 41.2244898 118.367347 44.4897959 129.387755 42.8571429 135.102041 40 146.122449 36.3265306 146.530612 35.5102041 140","59.5918367 145.714286 55.5102041 128.979592 60.8163265 113.877551 61.2244898 130.204082 64.0816327 139.591837 62.8571429 146.530612","32.6530612 138.367347 26.5306122 145.714286 25.7142857 136.734694 25.7142857 127.346939 26.9387755 114.285714 29.3877551 133.469388","71.8367347 113.061224 73.877551 124.081633 73.877551 140.408163 72.6530612 145.714286 66.5306122 138.367347 70.2040816 133.469388"]],["knees",["33.877551 140 34.6938776 143.265306 35.5102041 147.346939 36.3265306 151.020408 35.1020408 156.734694 29.7959184 156.734694 27.3469388 152.653061 27.3469388 147.346939 30.2040816 144.081633","65.7142857 140 72.244898 147.755102 72.244898 152.244898 69.7959184 157.142857 64.8979592 156.734694 62.8571429 151.020408"]],["calves",["71.4285714 160.408163 73.4693878 153.469388 76.7346939 161.22449 79.5918367 167.755102 78.3673469 187.755102 79.5918367 195.510204 74.6938776 195.510204","24.8979592 194.693878 27.755102 164.897959 28.1632653 160.408163 26.122449 154.285714 24.8979592 157.55102 22.4489796 161.632653 20.8163265 167.755102 22.0408163 188.163265 20.8163265 195.510204","72.6530612 195.102041 69.7959184 159.183673 65.3061224 158.367347 64.0816327 162.44898 64.0816327 165.306122 65.7142857 177.142857","35.5102041 158.367347 35.9183673 162.44898 35.9183673 166.938776 35.1020408 172.244898 35.1020408 176.734694 32.244898 182.040816 30.6122449 187.346939 26.9387755 194.693878 27.3469388 187.755102 28.1632653 180.408163 28.5714286 175.510204 28.9795918 169.795918 29.7959184 164.081633 30.2040816 158.77551"]],["forearm",["6.12244898 88.5714286 10.2040816 75.1020408 14.6938776 70.2040816 16.3265306 74.2857143 19.1836735 73.4693878 4.48979592 97.5510204 0 100","84.4897959 69.7959184 83.2653061 73.4693878 80 73.0612245 95.1020408 98.3673469 100 100.408163 93.4693878 89.3877551 89.7959184 76.3265306","77.5510204 72.244898 77.5510204 77.5510204 80.4081633 84.0816327 85.3061224 89.7959184 92.244898 101.22449 94.6938776 99.5918367","6.93877551 101.22449 13.4693878 90.6122449 18.7755102 84.0816327 21.6326531 77.1428571 21.2244898 71.8367347 4.89795918 98.7755102"]]],"b":[["head",["50.6382979 0 45.9574468 0.85106383 40.8510638 5.53191489 40.4255319 12.7659574 45.106383 20 55.7446809 20 59.1489362 13.6170213 59.5744681 4.68085106 55.7446809 1.27659574"]],["trapezius",["44.6808511 21.7021277 47.6595745 21.7021277 47.2340426 38.2978723 47.6595745 64.6808511 38.2978723 53.1914894 35.3191489 40.8510638 31.0638298 36.5957447 39.1489362 33.1914894 43.8297872 27.2340426","52.3404255 21.7021277 55.7446809 21.7021277 56.5957447 27.2340426 60.8510638 32.7659574 68.9361702 36.5957447 64.6808511 40.4255319 61.7021277 53.1914894 52.3404255 64.6808511 53.1914894 38.2978723"]],["back_deltoids",["29.3617021 37.0212766 22.9787234 39.1489362 17.4468085 44.2553191 18.2978723 53.6170213 24.2553191 49.3617021 27.2340426 46.3829787","71.0638298 37.0212766 78.2978723 39.5744681 82.5531915 44.6808511 81.7021277 53.6170213 74.893617 48.9361702 72.3404255 45.106383"]],["upper_back",["31.0638298 38.7234043 28.0851064 48.9361702 28.5106383 55.3191489 34.0425532 75.3191489 47.2340426 71.0638298 47.2340426 66.3829787 36.5957447 54.0425532 33.6170213 41.2765957","68.9361702 38.7234043 71.9148936 49.3617021 71.4893617 56.1702128 65.9574468 75.3191489 52.7659574 71.0638298 52.7659574 66.3829787 63.4042553 54.4680851 66.3829787 41.7021277"]],["triceps",["26.8085106 49.787234 17.8723404 55.7446809 14.4680851 72.3404255 16.5957447 81.7021277 21.7021277 63.8297872 26.8085106 55.7446809","73.6170213 50.212766 82.1276596 55.7446809 85.9574468 73.1914894 83.4042553 82.1276596 77.8723404 62.9787234 73.1914894 55.7446809","26.8085106 58.2978723 26.8085106 68.5106383 22.9787234 75.3191489 19.1489362 77.4468085 22.5531915 65.5319149","72.7659574 58.2978723 77.0212766 64.6808511 80.4255319 77.4468085 76.5957447 75.3191489 72.7659574 68.9361702"]],["lower_back",["47.6595745 72.7659574 34.4680851 77.0212766 35.3191489 83.4042553 49.3617021 102.12766 46.8085106 82.9787234","52.3404255 72.7659574 65.5319149 77.0212766 64.6808511 83.4042553 50.6382979 102.12766 53.1914894 83.8297872"]],["forearm",["86.3829787 75.7446809 91.0638298 83.4042553 93.1914894 94.0425532 100 106.382979 96.1702128 104.255319 88.0851064 89.3617021 84.2553191 83.8297872","13.6170213 75.7446809 8.93617021 83.8297872 6.80851064 93.6170213 0 106.382979 3.82978723 104.255319 12.3404255 88.5106383 15.7446809 82.9787234","81.2765957 79.5744681 77.4468085 77.8723404 79.1489362 84.6808511 91.0638298 103.829787 93.1914894 108.93617 94.4680851 104.680851","18.7234043 79.5744681 22.1276596 77.8723404 20.8510638 84.2553191 9.36170213 102.978723 6.80851064 108.510638 5.10638298 104.680851"]],["gluteal",["44.6808511 99.5744681 30.212766 108.510638 29.787234 118.723404 31.4893617 125.957447 47.2340426 121.276596 49.3617021 114.893617","55.3191489 99.1489362 51.0638298 114.468085 52.3404255 120.851064 68.0851064 125.957447 69.787234 119.148936 69.3617021 108.510638"]],["abductor",["48.0851064 122.978723 44.6808511 122.978723 41.2765957 125.531915 45.106383 144.255319 48.5106383 135.744681 48.9361702 129.361702","51.9148936 122.553191 55.7446809 123.404255 59.1489362 125.957447 54.893617 144.255319 51.9148936 136.170213 51.0638298 129.361702"]],["hamstring",["28.9361702 122.12766 31.0638298 129.361702 36.5957447 125.957447 35.3191489 135.319149 34.4680851 150.212766 29.3617021 158.297872 28.9361702 146.808511 27.6595745 141.276596 27.2340426 131.489362","71.4893617 121.702128 69.3617021 128.93617 63.8297872 125.957447 65.5319149 136.595745 66.3829787 150.212766 71.0638298 158.297872 71.4893617 147.659574 72.7659574 142.12766 73.6170213 131.914894","38.7234043 125.531915 44.2553191 145.957447 40.4255319 166.808511 36.1702128 152.765957 37.0212766 135.319149","61.7021277 125.531915 63.4042553 136.170213 64.2553191 153.191489 60 166.808511 56.1702128 146.382979"]],["knees",["34.4680851 153.191489 31.0638298 159.148936 33.6170213 166.382979 37.4468085 162.553191","66.3829787 153.617021 62.9787234 162.978723 66.8085106 166.382979 69.3617021 159.148936"]],["calves",["29.3617021 160.425532 28.5106383 167.234043 24.6808511 179.574468 23.8297872 192.765957 25.5319149 197.021277 28.5106383 193.191489 29.787234 180 31.9148936 171.06383 31.9148936 166.808511","37.4468085 165.106383 35.3191489 167.659574 33.1914894 171.914894 31.0638298 180.425532 30.212766 191.914894 34.0425532 200 38.7234043 190.638298 39.1489362 168.93617","62.9787234 165.106383 61.2765957 168.510638 61.7021277 190.638298 66.3829787 199.574468 70.6382979 191.914894 68.9361702 179.574468 66.8085106 170.212766","70.6382979 160.425532 72.3404255 168.510638 75.7446809 179.148936 76.5957447 192.765957 74.4680851 196.595745 72.3404255 193.617021 70.6382979 179.574468 68.0851064 168.085106"]],["left_soleus",["28.5106383 195.744681 30.212766 195.744681 33.6170213 201.702128 30.6382979 220 28.5106383 213.617021 26.8085106 198.297872"]],["right_soleus",["69.787234 195.744681 71.9148936 195.744681 73.6170213 198.297872 71.9148936 213.191489 70.212766 219.574468 67.2340426 202.12766"]]]};
+// Muscles the builder names (2026-12-03: name the part when the anatomy is clear, else stay general).
+// Each points at the body-model shapes it lives in, with a weight. General names ("Glutes", "Shoulders", "Upper back") spread over their parts.
+const MUSCLES = {
+  "Abs":{abs:1}, "Lower abs":{abs:1}, "Obliques":{obliques:1}, "Hip flexors":{}, "Hip flexors (stretch)":null,
+  "Quads":{quadriceps:1}, "Hamstrings":{hamstring:1}, "Adductors":{abductors:1}, "Calves":{calves:1},
+  "Glute max":{gluteal:1}, "Glute medius":{abductor:1}, "Glutes":{gluteal:1, abductor:.5},
+  "Front delts":{front_deltoids:1}, "Side delts":{front_deltoids:.6, back_deltoids:.6}, "Rear delts":{back_deltoids:1}, "Shoulders":{front_deltoids:1, back_deltoids:1},
+  "Chest":{chest:1}, "Biceps":{biceps:1}, "Triceps":{triceps:1}, "Forearms":{forearm:1},
+  "Lats":{upper_back:1}, "Mid back":{trapezius:1, upper_back:.4}, "Upper traps":{trapezius:1}, "Upper back":{trapezius:1, upper_back:.6}, "Lower back":{lower_back:1} };
+const GENERAL_MUSCLES = new Set(["Glutes","Shoulders","Upper back","Hip flexors (stretch)"]);
+const MUSCLE_HELP = {"Glute max":"main glute: hip extension","Glute medius":"side glute: lifts the leg out, steadies the pelvis","Front delts":"front of the shoulder","Side delts":"side of the shoulder","Rear delts":"back of the shoulder","Mid back":"rhomboids and middle traps","Upper traps":"top of the shoulders and neck","Adductors":"inner thigh"};
+const MODEL_ALIAS = {left_soleus:"calves", right_soleus:"calves"}; // head, neck, knees stay neutral grey
+const HEAT_MAP = MUSCLES; // muscle vocabulary used by the "Add muscles" form
+function heatScores(r){
+  const raw={}; Object.keys(MUSCLES).forEach(k=>{ if(MUSCLES[k]) raw[k]=0; }); const unmapped=[];
+  const ds=durations(r);
+  r.blocks.forEach((b,i)=>{ const mv=effMoves(r,b).filter(m=>m.name&&m.name.trim()); if(!mv.length) return; const share=Math.max(0,ds[i])/mv.length;
+    mv.forEach(m=>{ const f=muscleFor(moveCell(m)); if(!f){ unmapped.push(m.name.trim()); return; }
+      const add=(list,w)=>list.forEach(x=>{ if(x in raw) raw[x]+=share*w; });
+      add(f.pri,1); add(f.sec,.5); }); });
+  const max=Math.max(0,...Object.values(raw)); const score={};
+  Object.keys(raw).forEach(k=>score[k]= max>0 ? Math.round(raw[k]/max*100)/100 : 0);
+  const region={}; // a body shape takes the strongest muscle in it
+  Object.entries(score).forEach(([k,v])=>Object.entries(MUSCLES[k]||{}).forEach(([g,w])=>{ region[g]=Math.max(region[g]||0, v*w); }));
+  return {score, region, raw, unmapped:[...new Set(unmapped)], any:max>0};
+}
+function heatColor(s){ // 0 green -> 0.5 amber -> 1 red
+  const stops=[[0,[47,191,113]],[.5,[242,201,76]],[1,[229,72,77]]];
+  let a=stops[0],b=stops[2]; for(let i=0;i<2;i++) if(s>=stops[i][0]&&s<=stops[i+1][0]){a=stops[i];b=stops[i+1];}
+  const t=(s-a[0])/((b[0]-a[0])||1); const c=a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*t));
+  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function heatSVG(r){
+  const H=heatScores(r), N="#c9c4d3";
+  const inShape=g=>Object.keys(MUSCLES).filter(k=>MUSCLES[k]&&MUSCLES[k][g]&&!GENERAL_MUSCLES.has(k));
+  const view=(list,dx)=>list.map(([m,polys])=>{ const k=MODEL_ALIAS[m]||m; const names=inShape(k); const has=names.length>0;
+    const fill=has?heatColor(H.region[k]||0):N; const t=has?`<title>${names.map(n=>`${n}: ${Math.round((H.score[n]||0)*100)}%`).join(", ")}</title>`:"";
+    return polys.map(p=>`<polygon points="${p}" transform="translate(${dx} 4)" fill="${fill}" stroke="#2a2233" stroke-width=".35" stroke-linejoin="round">${t}</polygon>`).join(""); }).join("");
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-family="Arial, Helvetica, sans-serif" font-size="${a?6:7}" font-weight="${a?"normal":"bold"}" fill="#3a3346">${t}</text>`;
+  const grad=`<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="${heatColor(1)}"/><stop offset=".5" stop-color="${heatColor(.5)}"/><stop offset="1" stop-color="${heatColor(0)}"/></linearGradient></defs>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 236" width="440" height="472" role="img" aria-label="Muscle heat map for this class, front and back">${grad}<rect width="220" height="236" fill="#ffffff"/>`
+    + view(BODY_MODEL.f,5) + view(BODY_MODEL.b,115) + T(55,214,"FRONT") + T(165,214,"BACK")
+    + `<rect x="30" y="219" width="160" height="5" rx="2.5" fill="url(#hg)"/>` + T(30,232,"Most worked","start") + T(190,232,"Least / not worked","end") + `</svg>`;
+}
+function heatTop(r){ const h=heatScores(r); return Object.entries(h.score).filter(([,s])=>s>0).sort((a,b)=>b[1]-a[1]).map(([k,s])=>({label:k, s})); }
+function heatData(r){ const h=heatScores(r); const o={}; Object.entries(h.score).forEach(([k,s])=>o[k]=s); return o; }
+function heatRecap(r){ // one line for the bottom of the sheet tab (2026-12-02)
+  const h=heatScores(r); if(!h.any) return "";
+  const on=heatTop(r).map(x=>`${x.label} ${Math.round(x.s*100)}%`);
+  const off=Object.entries(h.score).filter(([k,v])=>v===0&&!GENERAL_MUSCLES.has(k)&&!(k==="Lower abs"&&h.score["Abs"]>0)).map(([k])=>k);
+  return on.join(" · ")+(off.length?" · Not worked: "+off.join(", "):"")+(h.unmapped.length?" · Not counted (not mapped yet): "+h.unmapped.join(", "):"");
+}
+function heatPanelHTML(r){
+  const h=heatScores(r);
+  if(!h.any) return `<h2>Muscle heat map</h2><div class="muted" style="font-size:13px">Add moves to see which muscles this class works.</div>`;
+  const top=heatTop(r).slice(0,8).map(x=>`<li title="${esc(MUSCLE_HELP[x.label]||"")}"><span class="hdot" style="background:${heatColor(x.s)}"></span>${esc(x.label)} <span class="muted">${Math.round(x.s*100)}%</span></li>`).join("");
+  return `<h2>Muscle heat map</h2><div class="muted" style="font-size:12px">Red = most worked this class, green = least or not worked. Based on each block's minutes and the move's primary (full) and secondary (half) muscles. Hip flexors aren't drawn on the body; they show in the list.</div>
+    <div class="heatwrap">${heatSVG(r)}</div><ul class="heattop">${top}</ul>
+    ${(()=>{ const used=heatTop(r).map(x=>x.label).filter(k=>MUSCLE_HELP[k]); return used.length?`<div class="muted" style="font-size:12px">${used.map(k=>`<b>${esc(k)}</b>: ${esc(MUSCLE_HELP[k])}`).join(" · ")}</div>`:""; })()}
+    ${h.unmapped.length?`<div class="muted" style="font-size:12px">Not counted (muscles not mapped yet): ${esc(h.unmapped.join(", "))}</div>`:""}`;
+}
+
+function unmappedPart(m){ return [m.name, ...(m.variations||[])].map(x=>String(x||"").trim()).filter(Boolean).find(x=>!musclePart(x) && !/^(x\d+|variations?|hold|pulse|or .*|pregnancy alt.*)$/i.test(x)) || ""; }
+function musHTML(m, linked){
+  if(!m.name) return `<div class="mus"></div>`;
+  const t=muscleText(moveCell(m)), gap=unmappedPart(m);
+  const form = m._musOpen ? `<div class="musform"><b>What does “${esc(m._musOpen)}” work?</b>
+      <input data-mus="pri" list="dl-muscles" placeholder="Primary, e.g. Glutes, Quads" aria-label="Primary muscles">
+      <input data-mus="sec" list="dl-muscles" placeholder="Secondary (optional)" aria-label="Secondary muscles">
+      <input data-mus="note" placeholder="Useful note (optional)" aria-label="Note">
+      <div class="row"><button type="button" class="btn small" data-act="savemus">Save muscles</button><button type="button" class="btn small ghost" data-act="cancelmus">Cancel</button></div></div>` : "";
+  const ask = gap && !m._musOpen && !linked ? ` <button type="button" class="btn small ghost musadd" data-act="addmus" data-part="${esc(gap)}">Add muscles for “${esc(gap)}”</button>` : "";
+  return `<div class="mus${t?"":" none"}">${t?esc(t):"Muscles not mapped yet."}${ask}${form}</div>`;
+}
+function unmappedMoves(r){ const out=[]; r.blocks.forEach(b=>effMoves(r,b).forEach(m=>{ if(m.name&&m.name.trim()){ const g=unmappedPart(m); if(g&&!out.includes(g)) out.push(g); } })); return out; }
+function moveCell(mv){
+  const s = [mv.name, ...(mv.variations||[])].map(x=>String(x||"").trim()).filter(Boolean).join(" + "); // Move + Variation 1 + Variation 2
+  return s;
+}
+function lookupFor(studio, mv){
+  // Known tension: this exact move + variations at this studio first, else the move itself at this studio. Never the other studio.
+  const full = moveCell(mv); const exact = lastTension(studio, full);
+  if(exact && exact.tension) return exact;
+  const base = lastTension(studio, mv.name, true);
+  return base && base.tension ? base : (exact || base);
+}
+
+// ---------- routine model ----------
+function newMove(){ return {id:uid(), name:"", variations:[], tension:"", tSrc:""}; }
+// Older routines kept "then" steps and one "alt" note; both are variations now. A name with variations baked in is split.
+function normMove(m){ if(!m) return m;
+  let vars = Array.isArray(m.variations) ? m.variations.slice() : [];
+  if(Array.isArray(m.steps)) vars = vars.concat(m.steps); if(m.alt) vars.push(m.alt);
+  delete m.steps; delete m.alt; delete m._showAlt;
+  const p = parseMoveName(m.name||""); if(m.name && p.name){ m.name = p.name; vars = p.variations.concat(vars); }
+  m.variations = vars.map(v=>tidy(v)).filter((v,i,a)=>v ? a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i : a.indexOf(v)===i);
+  return m; }
+function normRoutine(r){ (r&&r.blocks||[]).forEach(b=>(b.moves||[]).forEach(normMove)); return r; }
+function newBlock(name,end){ const n = kindOf(name)==="arms" && name==="Arms" ? 4 : 3; return {id:uid(), name, end, linked: !!PAIR[name], moves:Array.from({length:n},newMove)}; }
+function newRoutine(studio){
+  const t = "standard";
+  return {id:"r"+Date.now().toString(36)+uid().slice(0,4), studio: studio||SKEYS[0], dates:"", template:t,
+    blocks:TEMPLATES[t].blocks.map(([n,e])=>newBlock(n,e)), notes:"", status:"draft", createdAt:Date.now(), updatedAt:Date.now()};
+}
+function partnerOf(r, b){
+  const p = PAIR[b.name]; if(!p) return null;
+  return r.blocks.find(x=>x.name===p) || null;
+}
+function effMoves(r,b){ // moves as they will be written
+  if(b.linked){ const p = partnerOf(r,b); if(p) return p.moves; }
+  return b.moves;
+}
+// ---------- timing ----------
+// Blocks store the minute they END (that's what the sheet's Time column shows). Durations are derived.
+function durations(r){ let p=0; return r.blocks.map(b=>{ const e=Number(b.end); const end = isFinite(e)&&b.end!==""?e:p; const d=end-p; p=end; return d; }); }
+function setEnds(r, ds){ let t=0; r.blocks.forEach((b,i)=>{ t+=Math.max(0,ds[i]||0); b.end=t; }); }
+function minFor(r,b){ return effMoves(r,b).filter(m=>m.name.trim()).length * minPerMove(kindOf(b.name)); }
+function moveBlock(r, from, to){ const ds=durations(r); const [b]=r.blocks.splice(from,1); const [d]=ds.splice(from,1); r.blocks.splice(to,0,b); ds.splice(to,0,d); setEnds(r,ds); r.template="custom"; }
+
+// ---------- persistence ----------
+function scheduleSave(r){
+  r.updatedAt = Date.now();
+  if(r.status !== "draft"){ r.status = "draft"; }
+  setSave("Unsaved changes…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>persist(r), 700);
+}
+async function persist(r){
+  clearTimeout(saveTimer); saveTimer = null;
+  delete r._unsaved;
+  const clean = JSON.parse(JSON.stringify(r));
+  (clean.blocks||[]).forEach(b=>(b.moves||[]).forEach(m=>{ normMove(m); m.variations=(m.variations||[]).filter(v=>v.trim()); m.cell = m.name ? moveCell(m) : ""; m.muscles = m.name ? muscleText(moveCell(m)) : ""; }));
+  try{ clean.heat = heatData(r); clean.heatSvg = heatScores(r).any ? heatSVG(r) : ""; clean.heatRecap = heatRecap(r); }catch(_){}
+  if(db){
+    try{ await db.collection("routines").doc(r.id).set(clean); setSave("Saved"); }
+    catch(e){ setSave("Couldn't save: "+(e&&e.message||e.code||"error")+". Your edits are still on screen."); }
+  } else {
+    try{ localStorage.setItem("rb_"+r.id, JSON.stringify(clean)); setSave("Saved on this device only"); }catch(_){ setSave("Not saved: storage unavailable"); }
+  }
+}
+
+// ---------- rendering ----------
+function renderList(){
+  const list = Object.values(routines).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const el = $("#routineList");
+  if(!list.length){ el.innerHTML = `<span class="muted">No routines yet. Start one with “New routine”.</span>`; return; }
+  el.innerHTML = list.map(r=>{
+    const st = STUDIOS[r.studio]||{label:r.studio};
+    const pill = r.status==="added"?`<span class="pill added">In sheet</span>`:r.status==="ready"?`<span class="pill ready">Sent to Claude</span>`:`<span class="pill draft">Draft</span>`;
+    return `<button type="button" class="rchip ${r.id===currentId?"on":""}" data-open="${esc(r.id)}"><b>${esc(r.dates||"No date")} · ${esc(st.label)}</b>${pill}</button>`;
+  }).join("");
+}
+
+let view = "classes";   // 2026-12-04: Classes is the first tab and the default view on open
+function render(){
+  document.querySelectorAll(".tabs [data-view]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===view)));
+  $("#routineList").hidden = true; $("#newBtn").hidden = view!=="create";
+  if(view==="classes"){ sortables.forEach(s=>s.destroy()); sortables=[]; $("#main").innerHTML = classesHTML(); return; }
+  if(view==="mods"){ sortables.forEach(s=>s.destroy()); sortables=[]; $("#main").innerHTML = modsHTML(); return; }
+  if(view==="inspo"){ sortables.forEach(s=>s.destroy()); sortables=[]; $("#main").innerHTML = inspoHTML(); return; }
+  if(view==="reviews"){ sortables.forEach(s=>s.destroy()); sortables=[]; $("#main").innerHTML = reviewsHTML(); return; }
+  if(view==="reuse"){ sortables.forEach(s=>s.destroy()); sortables=[]; $("#main").innerHTML = reuseCheckHTML(); return; }
+  renderList();
+  const r = routines[currentId];
+  const main = $("#main");
+  sortables.forEach(s=>s.destroy()); sortables=[];
+  if(!r){ main.innerHTML = `<div class="panel empty-state"><h2>Pick a routine above or start a new one</h2><p class="muted">Choose the studio, the date and a block layout, then add moves block by block.</p></div>`; return; }
+  const st = STUDIOS[r.studio];
+  const ds = durations(r);
+  main.innerHTML = `
+  <div class="grid">
+    <div>
+      <div class="panel setup">
+        ${classPickerHTML(r)}
+        <label class="f" for="tpl">Block layout
+          <select id="tpl">${Object.entries(TEMPLATES).map(([k,v])=>`<option value="${k}" ${r.template===k?"selected":""}>${v.label}</option>`).join("")}<option value="custom" ${r.template==="custom"?"selected":""}>Custom</option></select>
+        </label>
+      </div>
+      <div class="blocks" id="blocks">${r.blocks.map((b,i)=>blockHTML(r,b,i,ds[i])).join("")}</div>
+      <div class="addblock"><span class="muted">Add block:</span>${BLOCK_NAMES.map(n=>`<button type="button" class="btn small" data-addblock="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+      <div class="panel" style="margin-top:16px">
+        <label class="f" for="notes">Notes for Claude (optional)<textarea id="notes" placeholder="Anything I should know, e.g. “teach this at both studios”">${esc(r.notes)}</textarea></label>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel" id="checksPanel"></div>
+      <div class="panel" id="heatPanel"></div>
+      <div class="panel"><h2>Sheet preview</h2><div class="muted" style="font-size:12px">Tab “${esc(r.dates||"date?")}” in ${esc(st.label)} Lagree</div><div class="sheetwrap" id="preview"></div></div>
+      <div class="panel actions" id="actions"></div>
+    </aside>
+  </div>`;
+  renderSide();
+  initSortable(r);
+}
+
+function initSortable(r){
+  if(!window.Sortable) return;
+  const box = $("#blocks"); if(!box) return;
+  sortables.push(Sortable.create(box,{handle:".drag",animation:150,onEnd:e=>{
+    if(e.oldIndex===e.newIndex) return; moveBlock(r,e.oldIndex,e.newIndex); scheduleSave(r); render(); }}));
+  box.querySelectorAll(".block:not(.linked) .moves").forEach(ul=>{
+    sortables.push(Sortable.create(ul,{group:"moves",handle:".num",draggable:".move[data-move]",animation:150,onEnd:e=>{
+      const from = r.blocks.find(b=>b.id===e.from.closest("[data-block]").dataset.block);
+      const to = r.blocks.find(b=>b.id===e.to.closest("[data-block]").dataset.block);
+      if(!from||!to) return;
+      const [m] = from.moves.splice(e.oldDraggableIndex,1); to.moves.splice(e.newDraggableIndex,0,m);
+      scheduleSave(r); render(); }}));
+  });
+}
+
+// Which classes can still get a routine: within the next 14 days, no tab in that studio's sheet yet
+// (tab titles come from the move history Claude keeps in library/<studio>), and no other routine claiming that date.
+const WINDOW_DAYS = 14;
+function mdToDate(md){ const m=String(md).match(/^(\d{1,2})\/(\d{1,2})$/); if(!m) return null;
+  const now=new Date(); now.setHours(0,0,0,0); let d=new Date(now.getFullYear(),+m[1]-1,+m[2]);
+  if(d-now < -180*864e5) d=new Date(now.getFullYear()+1,+m[1]-1,+m[2]); if(d-now > 180*864e5) d=new Date(now.getFullYear()-1,+m[1]-1,+m[2]); return d; }
+function takenDates(studio, exceptId){
+  const t = new Set(sheetDates(studio)||[]);
+  const l = libs[studio]; (l&&l.moves||[]).forEach(m=>(m.uses||[]).forEach(u=>dateParts(u.date).forEach(x=>t.add(x))));
+  Object.values(routines).forEach(o=>{ if(o.id===exceptId || o.studio!==studio || o._unsaved) return; String(o.dates||"").split(DSPLIT).forEach(x=>{ x=x.trim(); if(x) t.add(x); }); });
+  return t;
+}
+function openClass(c, r){
+  const d = mdToDate(c.date); if(!d) return false;
+  const now=new Date(); now.setHours(0,0,0,0);
+  if(d<now || d-now > WINDOW_DAYS*864e5) return false;
+  return !takenDates(c.studio, r.id).has(c.date);
+}
+// ---------- Classes view: assigned classes this month and next, and whether each has a tab ----------
+function tabDates(studio){ if(sheetDates(studio)) return new Set(sheetDates(studio)); const t=new Set(); const l=libs[studio]; (l&&l.moves||[]).forEach(m=>(m.uses||[]).forEach(u=>dateParts(u.date).forEach(x=>t.add(x)))); return t; }
+function routineFor(studio,date){ return Object.values(routines).find(o=>o.studio===studio && !o._unsaved && String(o.dates||"").split(DSPLIT).map(x=>x.trim()).includes(date)); }
+function classesHTML(){
+  const now=new Date(); const mStart=new Date(now.getFullYear(),now.getMonth(),1), mEnd=new Date(now.getFullYear(),now.getMonth()+2,1);
+  const monthName=mStart.toLocaleDateString([], {month:"long"})+" & "+new Date(now.getFullYear(),now.getMonth()+1,1).toLocaleDateString([], {month:"long",year:"numeric"});
+  const today=new Date(now); today.setHours(0,0,0,0);
+  if(!schedule) return `<div class="panel empty-state"><h2>Classes</h2><p class="muted">Your class schedule hasn't loaded yet.</p></div>`;
+  const tabs=perStudio(k=>tabDates(k));
+  const rows=[];
+  (schedule.classes||[]).forEach(c=>{ if(!STUDIOS[c.studio]) return; const d=mdToDate(c.date); if(!d||d<mStart||d>=mEnd) return;
+    let row=rows.find(x=>x.studio===c.studio&&x.date===c.date); if(!row){ row={studio:c.studio,date:c.date,day:c.day||d.toLocaleDateString([], {weekday:"short"}),d,times:[]}; rows.push(row); }
+    if(c.time&&!row.times.includes(c.time)) row.times.push(c.time); });
+  rows.sort((a,b)=>a.d-b.d || a.studio.localeCompare(b.studio));
+  let inSheet=0, pending=0, none=0;
+  let lastM=-1;
+  calRows={}; rows.forEach(x=>{ calRows[x.studio+"|"+x.date]=x; });
+  const pendingCal = calEvents ? rows.filter(x=>x.d>=today && (c=>c&&c.plan&&c.k!=="ok")(calStatus(x))).length : 0;
+  const body=rows.map(x=>{ const mh = x.d.getMonth()!==lastM ? `<tr class="monthrow"><td colspan="6">${esc(x.d.toLocaleDateString([], {month:"long"}))}</td></tr>` : ""; lastM=x.d.getMonth(); const tab=tabs[x.studio].has(x.date); const rt=routineFor(x.studio,x.date); const past=x.d<today;
+    let st, cls;
+    if(tab){ st="Tab in sheet"; cls="added"; inSheet++; }
+    else if(rt&&rt.kind==="append"){ st=`Reusing ${rt.appendTo}`; cls="ready"; pending++; }
+    else if(rt){ st=rt.status==="ready"?"Sent to Claude":rt.status==="added"?"In sheet":"Draft in builder"; cls=rt.status==="draft"?"draft":rt.status; pending++; }
+    else { st="No routine yet"; cls="none"; none++; }
+    const act = rt&&rt.kind==="append" ? (tab||past ? "" : `<button type="button" class="btn small" data-undoappend="${esc(rt.id)}">Undo</button>`) : rt ? `<button type="button" class="btn small" data-open="${esc(rt.id)}" data-goview="create">Open</button>` : tab ? ""
+      : past ? "" : `<button type="button" class="btn small" data-plan="${esc(x.studio)}|${esc(x.date)}">Plan it</button>`;
+    return mh+`<tr class="${past?"past":""}"><td><b>${esc(x.day)} ${esc(x.date)}</b></td><td><span class="st ${x.studio}">${esc(STUDIOS[x.studio].label)}</span></td><td class="times">${esc(x.times.join(", "))}</td><td><span class="pill ${cls}">${esc(st)}</span></td><td>${calCell(x,past)}</td><td>${act}</td></tr>`; }).join("");
+  const upd = schedule.updatedAt ? new Date(schedule.updatedAt).toLocaleDateString([], {month:"numeric",day:"numeric"}) : "";
+  return `<div class="panel"><h2>Your classes · ${esc(monthName)}</h2>
+    <p class="muted" style="margin:4px 0 12px;font-size:13px">${rows.length} class days · ${inSheet} with a tab · ${pending} in progress · ${none} without a routine${upd?` · schedule checked ${esc(upd)}`:""} · ${sheetNoteHTML()}${calNoteHTML()?" · "+calNoteHTML():""}</p>
+    ${pendingCal?`<div class="row" style="margin:0 0 10px;gap:10px"><button type="button" class="btn primary small" id="calAll">Add / fix ${pendingCal} calendar event${pendingCal>1?"s":""}</button><span class="muted" style="font-size:12px;align-self:center">One "Teach @ studio" event per studio per day, with ${esc(CAL_GUEST)} as a guest.</span></div>`:""}
+    ${rows.length?`<div class="classtable"><table><thead><tr><th>Date</th><th>Studio</th><th>Class times</th><th>Sheet</th><th>Calendar</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`:`<p class="muted">No assigned classes found for this month or next.</p>`}
+    <p class="muted" style="font-size:12px;margin-top:10px">"Tab in sheet" means that studio's Google Sheet has a tab named for the date, including tabs you made yourself. The page re-reads both sheets every couple of minutes while it's open. Next month shows whatever the studios have published so far. The schedule is refreshed every Monday.</p></div>`;
+}
+// ---------- Inspo: popular ~45 min full-body LagreeOD classes, written out by Claude ----------
+function inspoHTML(){
+  const meta=inspo._meta||null;
+  const list=Object.entries(inspo).filter(([id,c])=>!id.startsWith("_")&&c&&!c.usedAt).map(([id,c])=>({id,...c})).sort((a,b)=>(a.rank??999)-(b.rank??999));
+  const kindOfBlock=n=>{ const k=inspoKind(n); return k==="other"?"":k; };
+  const cards=list.map(c=>{ const open=inspoOpen===c.id; const blocks=Array.isArray(c.blocks)?c.blocks:[];
+    const nMoves=blocks.reduce((a,b)=>a+((b&&b.moves)||[]).length,0);
+    const body = !blocks.length ? `<p class="muted">${c.movesSource==="none"?"This class page doesn't list its moves, so it couldn't be written out.":"No moves written out yet."}</p>`
+      : blocks.map(b=>`<div class="ib ${kindOfBlock(b.name)}"><b>${esc(b.name||"Block")}</b><ol>${((b&&b.moves)||[]).map(m=>`<li>${esc(m.name||"")}${m.notes?`<span class="muted"> · ${esc(m.notes)}</span>`:""}</li>`).join("")}</ol></div>`).join("");
+    return `<article class="revcard">
+      <div class="revhead"><b>${esc(c.title||"Untitled class")}</b>${c.durationMin?`<span class="times">${esc(String(c.durationMin))} min</span>`:""}${c.focus?`<span class="muted">${esc(c.focus)}</span>`:""}${Array.isArray(c.tags)&&c.tags.length?`<span class="muted">${esc(c.tags.join(" · "))}</span>`:(typeof c.tags==="string"&&c.tags?`<span class="muted">${esc(c.tags)}</span>`:"")}${c.popularity?`<span class="pill added">${esc(c.popularity)}</span>`:""}</div>
+      <div class="revfoot" style="margin-top:4px"><span>${c.instructor?esc(c.instructor):""}${c.postedAt?" · "+esc(c.postedAt):""}${c.level?" · "+esc(c.level):""}${c.machine?" · "+esc(Array.isArray(c.machine)?c.machine.join(", "):c.machine):""}${blocks.length?` · ${blocks.length} blocks, ${nMoves} moves`:""}${c.movesSource&&c.movesSource!=="none"?` · from the class ${esc(c.movesSource)}`:""}</span>${/^https:\/\//.test(c.url||"")?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Watch</a>`:""}</div>
+      ${blocks.length?`<div class="row" style="margin-top:8px;gap:8px"><button type="button" class="btn small" data-inspo="${esc(c.id)}">${open?"Hide routine":"Show routine"}</button><button type="button" class="btn small primary" data-useinspo="${esc(c.id)}" title="Starts a new routine in Create with these moves in your 45-minute block layout, and takes this class off the Inspo list">Use this routine</button></div>`:""}
+      ${!blocks.length ? body : open ? `<div class="iblocks">${body}</div>` : ""}
+    </article>`; }).join("");
+  return `<div class="panel"><h2>Inspo</h2>
+    <p class="muted" style="margin:4px 0 12px;font-size:13px">Popular LagreeOD classes of about 45 minutes, full body, with the routine written out for reading.${meta&&meta.readAt?` Last checked ${esc(fmtRead(meta.readAt))}.`:""}${meta&&meta.sortedBy?` Ranked by ${esc(meta.sortedBy)}.`:""}</p>
+    ${list.length?cards:`<p class="muted">Nothing here yet. Claude is reading classes from your signed-in LagreeOD account.</p>`}
+    ${meta&&meta.notes?`<p class="muted" style="font-size:12px;margin-top:10px">${esc(meta.notes)}</p>`:""}</div>`;
+}
+// LagreeOD block names are free text ("Warm Up", "Core Finisher"), so classify them with word boundaries.
+function inspoKind(n){ n=String(n||""); return /\bobliq/i.test(n)?"obl" : /\b(legs?|glutes?|lower body)\b/i.test(n)?"legs" : /\b(arms?|upper body|biceps?|triceps?)\b/i.test(n)?"arms" : /\b(core|abs?)\b/i.test(n)?"core" : "other"; }
+// LagreeOD lists classes as "Part 1", "Part 2"... with no block names, so when no block name tells us the kind,
+// sort each move by its primary muscle instead (same rules as the muscle line). Order is kept; unmapped moves go to notes.
+function regroupByMuscle(c){
+  const kindOfMove=n=>{ const m=muscleFor(n); if(!m) return ""; const p=m.pri[0]||"";
+    return /oblique/i.test(p)?"obl" : /glute|quad|hamstring|adductor/i.test(p)?"legs" : /bicep|tricep|delt|shoulder|back|lats|chest|forearm/i.test(p)?"arms" : /abs/i.test(p)?"core" : ""; };
+  const seq=[], skipped=[];
+  (Array.isArray(c.blocks)?c.blocks:[]).forEach(b=>((b&&b.moves)||[]).forEach(m=>{ if(!m||!m.name) return; const k=kindOfMove(m.name);
+    if(!k){ skipped.push(m.name); return; } const last=seq[seq.length-1];
+    if(last&&last.k===k) last.moves.push(m); else seq.push({k,moves:[m]}); }));
+  // LagreeOD does each leg/oblique series once per side: an even number of separate runs = first half left, second half right.
+  const cnt={}; seq.forEach(r=>cnt[r.k]=(cnt[r.k]||0)+1); const seen={}; let seenNonCore=false; const out=[];
+  seq.forEach(r=>{ const i=seen[r.k]=(seen[r.k]||0)+1; let name;
+    if(r.k==="core") name = seenNonCore?"Core Finisher":"Core";
+    else { seenNonCore=true; const base=r.k==="legs"?"Legs":r.k==="obl"?"Obliques":"Arms";
+      name = (r.k!=="arms"&&cnt[r.k]>=2&&cnt[r.k]%2===0) ? (i<=cnt[r.k]/2?"Left ":"Right ")+base : base; }
+    let blk=out.find(x=>x.name===name); if(!blk){ blk={name,moves:[]}; out.push(blk); } blk.moves.push(...r.moves); });
+  return {blocks:out, skipped};
+}
+function routineFromInspo(c, studio){
+  let regrouped=null;
+  if((Array.isArray(c.blocks)?c.blocks:[]).every(b=>inspoKind(b&&b.name)==="other")){ regrouped=regroupByMuscle(c); c={...c, blocks:regrouped.blocks}; }
+  const bl=(Array.isArray(c.blocks)?c.blocks:[]).map(b=>({name:String(b&&b.name||""), kind:inspoKind(b&&b.name), side:/right/i.test(b&&b.name)?"R":/left/i.test(b&&b.name)?"L":"", moves:((b&&b.moves)||[]).filter(m=>m&&m.name)}));
+  const of=k=>bl.filter(b=>b.kind===k);
+  const singleArm = of("arms").some(b=>b.side) || of("arms").length>1;
+  const r=newRoutine(studio); if(singleArm) applyTemplate(r,"singleSplit");
+  const notes=[], used=new Set();
+  const fill=(name,src)=>{ const b=r.blocks.find(x=>x.name===name&&!x._filled); if(!b||!src) return; b._filled=true; used.add(src);
+    b.moves=src.moves.map(m=>{ const n=newMove(); n.name=String(m.name).trim(); normMove(n); if(m.notes) notes.push(`${n.name}: ${m.notes}`); return n; }); if(!b.moves.length) b.moves=[newMove()];
+    if(PAIR[name]) b.linked=false; };
+  const pick=(k,side)=>{ const l=of(k).filter(b=>!used.has(b)); return l.find(b=>b.side===side) || (side==="L"||side==="" ? l[0] : null); };
+  const cores=of("core"); fill("Core",cores[0]); if(cores.length>1){ const last=r.blocks.filter(x=>x.name==="Core").pop(); if(last){ last._filled=false; } fill("Core",cores[cores.length-1]); }
+  fill("Left Leg",pick("legs","L")); const rl=pick("legs","R"); if(rl) fill("Right Leg",rl);
+  fill("Left Oblique",pick("obl","L")); const ro=pick("obl","R"); if(ro) fill("Right Oblique",ro);
+  if(singleArm){ fill("Left Arm",pick("arms","L")); const ra=pick("arms","R"); if(ra) fill("Right Arm",ra); }
+  else { const arms=of("arms"); if(arms.length){ const merged={moves:arms.flatMap(a=>a.moves)}; fill("Arms",merged); arms.forEach(a=>used.add(a)); } }
+  r.blocks.forEach(b=>{ delete b._filled; if(PAIR[b.name]&&b.linked===false&&b.moves.every(m=>!m.name)) b.linked=true; });
+  const left=bl.filter(b=>!used.has(b)&&b.moves.length);
+  if(regrouped&&regrouped.skipped.length) notes.push("Not placed (muscles not mapped, so no block): "+regrouped.skipped.join(", "));
+  if(regrouped) notes.unshift("Moves were sorted into blocks by the muscles they work, since the class has no named sections. Check the order.");
+  if(left.length) notes.push("Not placed (no matching block): "+left.map(b=>`${b.name}: ${b.moves.map(m=>m.name).join(", ")}`).join(" · "));
+  r.notes=[`Inspo: ${c.title||"LagreeOD class"}${c.instructor?" ("+c.instructor+")":""}${/^https:\/\//.test(c.url||"")?" "+c.url:""}`, ...notes].join("\n");
+  r.inspoFrom=c.id; r.template = singleArm ? "singleSplit" : "standard";
+  retension(r); return r;
+}
+// ---------- Reviews that mention or match her classes (written by Claude from Walla and ClassPass) ----------
+// ---------- Modifications hub (2026-12-04) ----------
+// Every line carries the source it came from. "note" = Claude's practical suggestion with no source behind it; shown as such.
+const MOD_SRC = {"acog":{"label":"ACOG exercise-in-pregnancy advice, as summarized by Lamaze (2015 summary; may predate ACOG's 2020 update)","url":"https://lamaze.org/Giving-Birth-with-Confidence/GBWC-Post/exercise-during-pregnancy-postpartum-advice-from-experts-at-acog"},"apta":{"label":"APTA patellofemoral (front-of-knee) pain guideline, AAFP summary (2020)","url":"https://www.aafp.org/pubs/afp/issues/2020/1001/p442.html"},"mgb":{"label":"Mass General Brigham patellofemoral pain rehab protocol (2021)","url":"https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-patellofemoral-pain-syndrome.pdf"},"nhs":{"label":"NHS Greater Glasgow & Clyde MSK guidance: low back pain management (reviewed 01/2026)","url":"https://rightdecisions.scot.nhs.uk/ggc-msk-index/lumbar-spine/management/management/"},"racgp":{"label":"RACGP HANDI: exercise for chronic low back pain","url":"https://www.racgp.org.au/clinical-resources/clinical-guidelines/handi/conditions/musculoskeletal/exercise-for-chronic-low-back-pain"},"jospt":{"label":"JOSPT 2021 lateral ankle sprain clinical practice guideline (Martin et al.)","url":"https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf"},"hl":{"label":"Healthline: wrist-friendly push-up and plank options (medically reviewed by a physical therapist, 2020)","url":"https://www.healthline.com/health/wrist-pain-pushups"},"note":{"label":"Claude's practical note, not from a source. Check it against your training."}};
+// Kit note: lines from paid Lagree training (Master Class guide, Lagree Academy courses) were removed. Add your own training's modifications here.
+const MODS = {
+  "pregnancy":{"label":"Pregnancy & postpartum","short":"Pregnancy","principles":[["Avoid lying flat on the back for long periods.","acog"]],"swaps":[],"stops":[["Vaginal bleeding, regular painful contractions, fluid leaking, chest pain, headache, calf pain or swelling, short of breath before exercise, muscle weakness affecting balance","acog"]],"differ":[]},
+  "knee":{"label":"Knee pain or injury","short":"Knee","principles":[["For front-of-knee pain, the guideline treatment is hip and quad strengthening. Bending the knee under load (squats, stairs, long sitting) is what tends to provoke it.","apta"],["Rehab protocols start with strengthening that doesn't load the bent knee, then progress to partial squats and then lunges.","mgb"]],"swaps":[[/squat/i,"Deep squats","Partial squat (smaller bend)","mgb"],[/kneel/i,"Kneeling moves","If kneeling on the carriage hurts, use the standing or front version, or pad the knee","note"]],"differ":[]},
+  "wrist":{"label":"Wrist pain or injury","short":"Wrist","principles":[["Taking weight on the forearms takes the wrist out of the move.","hl"],["Gripping a handle (push-up bars, dumbbells) keeps the wrist straight instead of bent back.","hl"],["Stop and refer her on if pain persists or gets worse.","hl"]],"swaps":[[/^(?!.*forearm).*(bear|plank|pike|spider|crawl)/i,"Bear, plank holds, Plank to Pike","Forearm plank, or hold the handlebars instead of flat palms","hl"],[/push ?ups?/i,"Push-ups","Incline push-up, or chest press on the handlebars","hl"]],"differ":[]},
+  "back":{"label":"Back pain (low back, sciatica, SI joint)","short":"Back","principles":[["Exercise and staying active help. No one exercise type has been shown to be best; movement-related pain is generally not harmful. Pace it.","nhs"],["Pilates-style and motor-control exercise work, but no better than other exercise. Choose what she tolerates and enjoys.","racgp"]],"swaps":[],"differ":[]},
+  "ankle":{"label":"Ankle sprain or instability","short":"Ankle","principles":[["After a first sprain, balance and proprioception exercise (plus bracing) is the guideline recommendation to prevent another one.","jospt"],["Progressive weight bearing, with a brace or tape early on, is recommended over staying off it.","jospt"]],"swaps":[],"differ":[]}
+};
+let modCond = "pregnancy", modRoutine = null;
+function modSrcTag(k,i){ const s=MOD_SRC[k]; if(!s) return "";
+  return k==="note" ? `<span class="srcref note" title="${esc(s.label)}">Claude's note</span>` : `<a class="srcref" href="#modsrc-${k}" title="${esc(s.label)}">[${i}]</a>`; }
+function modMatches(c, r){ const out=[]; if(!r) return out;
+  const seen={};
+  (r.blocks||[]).forEach(b=>effMoves(r,b).forEach(m=>{ const n=m.name&&m.name.trim(); if(!n) return; const cell=moveCell(m);
+    c.swaps.forEach(([re,ins,tr,src,cond])=>{ if(!re||!(typeof re==="function"?re(cell):re.test(cell))) return; const k=cell.toLowerCase()+"|"+tr;
+      if(seen[k]){ if(b.name&&!seen[k].blocks.includes(b.name)) seen[k].blocks.push(b.name); return; }
+      seen[k]={blocks:b.name?[b.name]:[], move:cell, ins, tr, src, cond}; out.push(seen[k]); }); }));
+  out.forEach(o=>o.block=o.blocks.join(", ")); return out; }
+function modsHTML(){
+  const c=MODS[modCond]; const used=new Map();
+  const tag=k=>{ if(!used.has(k)) used.set(k, k==="note"?0:[...used.keys()].filter(x=>x!=="note").length+1); return modSrcTag(k, used.get(k)); };
+  const chips=Object.entries(MODS).map(([k,v])=>`<button type="button" class="modchip" data-modc="${k}" aria-pressed="${k===modCond}">${esc(v.short)}</button>`).join("");
+  const list=Object.values(routines).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const rid = modRoutine && routines[modRoutine] ? modRoutine : (currentId && routines[currentId] ? currentId : (list[0]&&list[0].id));
+  const r = rid ? routines[rid] : null;
+  const hits = modMatches(c, r);
+  const li=arr=>arr.map(([t,s])=>`<li>${esc(t)} ${tag(s)}</li>`).join("");
+  const swapRows=c.swaps.map(([,ins,tr,s])=>`<tr><td>${esc(ins)}</td><td>${esc(tr)} ${tag(s)}</td></tr>`).join("");
+  const hitRows=hits.map(h=>`<tr><td><b>${esc(h.move)}</b><div class="muted" style="font-size:12px">${esc(h.block||"")}</div></td><td>${h.cond?`<span class="muted">${esc(h.cond)}:</span> `:""}${esc(h.tr)} ${tag(h.src)}</td></tr>`).join("");
+  const opts=list.map(x=>`<option value="${esc(x.id)}" ${x.id===rid?"selected":""}>${esc(x.dates||"No date")} · ${esc((STUDIOS[x.studio]||{label:x.studio}).label)}</option>`).join("");
+  let html=`<div class="panel modhub"><h2>Modifications</h2>
+    <p class="muted" style="margin:4px 0 12px;font-size:13px">Pick an injury or limitation to see the principles, swaps and stop signs, then check a routine for moves to modify. Every line links to its source. This is teaching guidance, not medical advice: students with an injury or pregnancy should be cleared by their doctor or physical therapist.</p>
+    <div class="modchips" role="group" aria-label="Injury or limitation">${chips}</div>
+    <h3 class="modh">${esc(c.label)}</h3>
+    ${c.who?`<div class="modcard"><h4>Who can take class</h4><ul>${li(c.who)}</ul></div>`:""}
+    <div class="modcard"><h4>Check a routine</h4>
+      ${list.length?`<label class="f" style="max-width:320px">Routine<select id="modRoutine">${opts}</select></label>
+      ${hits.length?`<div class="classtable" style="margin-top:10px"><table class="modt"><thead><tr><th>Move in this routine</th><th>Modification</th></tr></thead><tbody>${hitRows}</tbody></table></div>`
+        :`<p class="muted" style="margin-top:8px">No moves in this routine match the ${esc(c.short.toLowerCase())} swap list. Still apply the principles below.</p>`}`
+      :`<p class="muted">No routines yet.</p>`}</div>
+    <div class="modcard"><h4>Principles</h4><ul>${li(c.principles)}</ul></div>
+    <div class="modcard"><h4>Swaps</h4><div class="classtable"><table class="modt"><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>${swapRows}</tbody></table></div></div>`;
+  if(c.trimesters) html+=`<div class="modcard"><h4>By stage</h4>${c.trimesters.map(([h,t,s])=>`<p><b>${esc(h)}</b><br>${esc(t)} ${tag(s)}</p>`).join("")}</div>`;
+  if(c.stops) html+=`<div class="modcard stop"><h4>Stop right away if she</h4><ul>${li(c.stops)}</ul></div>`;
+  if(c.differ&&c.differ.length) html+=`<div class="modcard"><h4>Where the sources differ</h4>${c.differ.map(t=>`<p>${esc(t)} ${tag(c.differSrc)}</p>`).join("")}</div>`;
+  const srcs=[...used.keys()].filter(k=>k!=="note");
+  html+=`<div class="modcard"><h4>Sources</h4><ol class="modsrc">${srcs.map(k=>`<li id="modsrc-${k}" value="${used.get(k)}">${MOD_SRC[k].url?`<a href="${esc(MOD_SRC[k].url)}" target="_blank" rel="noopener">${esc(MOD_SRC[k].label)}</a>`:esc(MOD_SRC[k].label)}</li>`).join("")}</ol>
+    ${used.has("note")?`<p class="muted" style="font-size:12px">“Claude's note” marks a practical suggestion with no source behind it.</p>`:""}
+    <p class="muted" style="font-size:12px">Lagree Academy links need you signed in. Read 12/4/2026.</p></div></div>`;
+  return html;
+}
+document.addEventListener("change", e=>{ if(e.target&&e.target.id==="modRoutine"){ modRoutine=e.target.value; render(); } });
+
+function reviewsHTML(){
+  const meta=reviews._meta||null;
+  const all=Object.entries(reviews).filter(([id,r])=>!id.startsWith("_")&&r&&STUDIOS[r.studio]).map(([id,r])=>({id,...r,d:mdToDate(r.date)}));
+  const list=all.filter(r=>revFilter==="all"||r.studio===revFilter).sort((a,b)=>((b.dateKind==="unknown"||!b.d)?0:b.d)-((a.dateKind==="unknown"||!a.d)?0:a.d));
+  const rated=list.filter(r=>typeof r.rating==="number");
+  const avg=rated.length? (rated.reduce((a,r)=>a+r.rating,0)/rated.length) : null;
+  const seg=["all",...SKEYS].map(k=>`<button type="button" data-revf="${k}" class="${revFilter===k?"on":""}">${k==="all"?(SKEYS.length>2?"All studios":"Both studios"):esc(STUDIOS[k].label)}</button>`).join("");
+  const src={walla:CONFIG.bookingSystem,booking:CONFIG.bookingSystem,classpass:"ClassPass"};
+  const stars=n=>typeof n==="number" ? `<span class="stars" aria-label="${n} out of 5">${"★".repeat(Math.round(n))}${"☆".repeat(Math.max(0,5-Math.round(n)))}</span>` : `<span class="muted">No rating</span>`;
+  const match={name:"Mentions you",time:"Your class time","name+time":"Mentions you · your class"};
+  const cards=list.map(r=>`<article class="revcard">
+      <div class="revhead">${stars(r.rating)}<span class="st ${esc(r.studio)}">${esc(STUDIOS[r.studio].label)}</span><b>${r.dateKind==="unknown"||!r.date ? esc(r.when||"Date unknown") : (r.dateKind==="approx"?"≈ ":"")+(r.d?esc(r.d.toLocaleDateString([], {weekday:"short"}))+" ":"")+esc(r.date)}</b>${r.time?`<span class="times">${esc(r.time)}</span>`:""}${r.className?`<span class="muted">${esc(r.className)}</span>`:""}</div>
+      ${r.text?`<p class="revtext">${esc(r.text)}</p>`:`<p class="muted">Rating only, no written review.</p>`}
+      <div class="revfoot"><span>${r.reviewer?esc(r.reviewer)+" · ":""}${esc(src[r.source]||r.source||"")}</span>${r.match?`<span class="pill added">${esc(match[r.match]||r.match)}</span>`:""}${r.sheetTab?`<span class="pill draft">Tab ${esc(r.sheetTab)}</span>`:""}${/^https:\/\//.test(r.url||"")?`<a href="${esc(r.url)}" target="_blank" rel="noopener">View</a>`:""}</div>
+    </article>`).join("");
+  const srcLine = meta&&meta.sources ? Object.entries(meta.sources).map(([k,v])=>`${esc({walla:CONFIG.bookingSystem,booking:CONFIG.bookingSystem,...perStudioPrefixed("classpass_",k=>"ClassPass "+STUDIOS[k].label)}[k]||k)}${v&&v.ok===false?" (couldn't read)":""}`).join(" · ") : "";
+  return `<div class="panel"><h2>Your reviews</h2>
+    <p class="muted" style="margin:4px 0 12px;font-size:13px">Reviews from ${esc(CONFIG.bookingSystem)} and ClassPass that mention you or match one of your class times.${meta&&meta.readAt?` Last checked ${esc(fmtRead(meta.readAt))}.`:""}${srcLine?` Sources: ${srcLine}.`:""}</p>
+    <div class="seg" role="group" aria-label="Studio" style="margin-bottom:12px">${seg}</div>
+    ${list.length?`<p style="margin:0 0 12px"><b>${list.length}</b> review${list.length>1?"s":""}${avg!=null?` · average <b>${avg.toFixed(1)}</b> ★ from ${rated.length} rating${rated.length>1?"s":""}`:""}</p>${cards}`
+      :`<p class="muted">${all.length?"No reviews for this studio yet.":"No reviews have been read yet. Your AI assistant reads them from your signed-in "+esc(CONFIG.bookingSystem)+" and ClassPass pages."}</p>`}
+    <p class="muted" style="font-size:12px;margin-top:10px">ClassPass shows only rough dates ("last month"), so those reviews are marked ≈ or show the ClassPass wording. A review that matches only by class time may be about the class rather than you. Check "Your class time" ones before quoting them.</p></div>`;
+}
+// ---------- Reuse check: do any clients repeat between two class days? ----------
+function weekEnd(){ const t=new Date(); t.setHours(0,0,0,0); const e=new Date(t); e.setDate(t.getDate()+((7-t.getDay())%7)); return e; } // through Sunday
+function dayCodes(x){ return new Set(x.slots.flatMap(s=>s.codes||[])); }
+function reuseSuggestions(){
+  const today=new Date(); today.setHours(0,0,0,0); const end=weekEnd();
+  const days=rosterDays(); const byKey=Object.fromEntries(days.map(x=>[x.key,x]));
+  const tabs=perStudio(k=>tabDates(k));
+  const targets=[];
+  (schedule&&schedule.classes||[]).forEach(c=>{ if(!STUDIOS[c.studio]) return; const d=mdToDate(c.date); if(!d||d<today||d>end) return;
+    if(tabs[c.studio].has(c.date)) return; const k=c.studio+"|"+c.date; let t=targets.find(x=>x.key===k);
+    if(!t){ t={key:k,studio:c.studio,date:c.date,d,times:[]}; targets.push(t); } if(c.time&&!t.times.includes(c.time)) t.times.push(c.time); });
+  targets.sort((a,b)=>a.d-b.d||a.studio.localeCompare(b.studio));
+  const sources=days.filter(x=>tabs[x.studio].has(x.date)||routineFor(x.studio,x.date));
+  targets.forEach(t=>{ const T=byKey[t.key]; t.roster=!!T; t.draft=routineFor(t.studio,t.date); t.safe=[]; t.blocked=[];
+    if(!T) return; const tc=dayCodes(T);
+    sources.filter(x=>x.key!==t.key).forEach(x=>{ const n=[...dayCodes(x)].filter(c=>tc.has(c)).length; if(n){ const nm=(rosters._repeats&&rosters._repeats.names)||{}; t.blocked.push({x,n,names:[...dayCodes(x)].filter(c=>tc.has(c)).map(c=>nm[c]).filter(Boolean)}); return; }
+      let rt=routineFor(x.studio,x.date); if(rt&&rt.kind==="append") rt=routines[rt.copiedFrom]||null; t.safe.push({x,rt,swaps: rt&&x.studio!==t.studio ? conflicts(rt,t.studio).length : 0}); });
+    t.safe.sort((a,b)=>(a.x.studio===t.studio?0:1)-(b.x.studio===t.studio?0:1) || b.x.d-a.x.d); });
+  return targets;
+}
+function reuseCheckHTML(){
+  const end=weekEnd(); const targets=reuseSuggestions();
+  const head=`<div class="panel"><h2>This week · reuse a routine?</h2><p class="muted" style="margin:4px 0 12px;font-size:13px">Your classes from today through ${esc(end.toLocaleDateString([], {weekday:"short",month:"numeric",day:"numeric"}))} that don't have a tab yet. A routine is listed as safe only when no client booked in this class was also booked when it was taught.</p>`;
+  if(!schedule) return head+`<p class="muted">Your class schedule hasn't loaded yet.</p></div>`+manualCompareHTML();
+  if(!targets.length) return head+`<p class="muted">Every class this week already has a tab.</p></div>`+manualCompareHTML();
+  const cards=targets.map(t=>{
+    const title=`<div class="rchead"><b>${esc(t.d.toLocaleDateString([], {weekday:"short"}))} ${esc(t.date)}</b> <span class="st ${t.studio}">${esc(STUDIOS[t.studio].label)}</span> <span class="times">${esc(t.times.join(", "))}</span>${t.draft?` <span class="pill draft">Draft in builder</span>`:""}</div>`;
+    if(!t.roster) return `<div class="rccard wait">${title}<p class="muted">Waiting for this class's bookings to be read.</p></div>`;
+    if(!t.safe.length) return `<div class="rccard bad">${title}<p><b>No routine is safe to reuse.</b> ${t.blocked.length?`Every routine with bookings on file shares clients with this class.`:`No past class bookings are on file yet to compare against.`}</p>${blockedHTML(t)}</div>`;
+    const list=t.safe.slice(0,3).map(s=>{ const lbl=`${esc(STUDIOS[s.x.studio].label)} ${esc(s.x.date)}`;
+      const note = s.x.studio!==t.studio ? (s.rt ? (s.swaps?` · ${s.swaps} move${s.swaps>1?"s need":" needs"} an equipment swap`:` · no equipment changes needed`) : "") : "";
+      const btn = s.x.studio===t.studio ? `<button type="button" class="btn small primary" data-append="${esc(t.studio)}|${esc(s.x.date)}|${esc(t.date)}" title="Adds ${esc(t.date)} to the name of the ${esc(s.x.date)} tab instead of making a new tab">Reuse this routine</button>`
+        : s.rt ? `<button type="button" class="btn small primary" data-usert="${esc(s.rt.id)}" data-target="${esc(t.studio)}|${esc(t.date)}">Use this routine</button>` : `<span class="muted" style="font-size:12px">Tab in sheet, not in the builder</span>`;
+      return `<li><span><b>${lbl}</b> routine<span class="muted">${note}</span></span>${btn}</li>`; }).join("");
+    return `<div class="rccard ok">${title}<p><b>You can reuse ${t.safe.length===1?"this routine":"these routines"}:</b></p><ul class="rclist">${list}</ul>${t.safe.length>3?`<p class="muted" style="font-size:12px">${t.safe.length-3} more safe option${t.safe.length-3>1?"s":""}.</p>`:""}${blockedHTML(t)}</div>`; }).join("");
+  return head+cards+`<p class="muted" style="font-size:12px;margin-top:10px">${rosters._meta&&rosters._meta.readAt?`Bookings last read ${esc(fmtRead(rosters._meta.readAt))}. `:""}Bookings can change until class time, so a safe routine can stop being safe.</p></div>`+manualCompareHTML();
+}
+function blockedHTML(t){ if(!t.blocked.length) return "";
+  const b=[...t.blocked].sort((a,c)=>c.x.d-a.x.d).slice(0,4).map(z=>`${esc(STUDIOS[z.x.studio].label)} ${esc(z.x.date)} (${z.n} repeat${z.n>1?"s":""}${z.names.length?": "+esc(z.names.join(", ")):""})`).join(" · ");
+  return `<p class="muted" style="font-size:12px">Can't reuse: ${b}${t.blocked.length>4?` · ${t.blocked.length-4} more`:""}</p>`; }
+function reuseBadge(){ try{ return reuseSuggestions().filter(t=>t.safe.length).length; }catch(_){ return 0; } }
+function rosterDays(){
+  const days={};
+  Object.entries(rosters).forEach(([id,r])=>{ if(id.startsWith("_")||!r||!STUDIOS[r.studio]) return; const d=mdToDate(r.date); if(!d) return;
+    const k=r.studio+"|"+r.date; const x=days[k]||(days[k]={key:k,studio:r.studio,date:r.date,d,slots:[]}); x.slots.push(r); });
+  Object.values(days).forEach(x=>x.slots.sort((a,b)=>String(a.slotKey||a.time).localeCompare(String(b.slotKey||b.time))));
+  return Object.values(days).sort((a,b)=>a.d-b.d||a.studio.localeCompare(b.studio));
+}
+function dayLabel(x){ return `${STUDIOS[x.studio].label} · ${x.d.toLocaleDateString([], {weekday:"short"})} ${x.date} (${x.slots.length} class${x.slots.length===1?"":"es"})`; }
+function fmtRead(iso){ const t=new Date(iso); return isNaN(t) ? "unknown" : t.toLocaleString([], {month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}); }
+function manualCompareHTML(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const rd=Object.fromEntries(rosterDays().map(x=>[x.key,x]));
+  const mk=(studio,date)=>{ const k=studio+"|"+date; const d=mdToDate(date); return d ? (rd[k]||{key:k,studio,date,d,slots:[]}) : null; };
+  // Upcoming classes (from your schedule) and days you've taught (sheet tabs or builder routines).
+  const up={}; (schedule&&schedule.classes||[]).forEach(c=>{ if(!STUDIOS[c.studio]) return; const x=mk(c.studio,c.date); if(x&&x.d>=today) up[x.key]=x; });
+  const taught={}; SKEYS.forEach(st=>{ tabDates(st).forEach(dt=>{ const x=mk(st,dt); if(x) taught[x.key]=x; }); });
+  Object.values(routines).forEach(o=>{ if(o._unsaved||!STUDIOS[o.studio]) return; String(o.dates||"").split(DSPLIT).forEach(dt=>{ dt=dt.trim(); const x=dt&&mk(o.studio,dt); if(x) taught[x.key]=x; }); });
+  const upList=Object.values(up).sort((p,q)=>p.d-q.d||p.studio.localeCompare(q.studio));
+  const head=`<div class="panel"><h2>Compare any two days</h2><p class="muted" style="margin:4px 0 12px;font-size:13px">Choose an upcoming class, then a routine you've already taught, to see whether any client was booked in both.</p>`;
+  if(!upList.length) return head+`<p class="muted">No upcoming classes on your schedule.</p></div>`;
+  if(!up[rc.b]) rc.b=upList[0].key;
+  const B=up[rc.b];
+  const aList=Object.values(taught).filter(x=>x.key!==rc.b && (rc.cross||x.studio===B.studio)).sort((p,q)=>q.d-p.d);
+  if(!aList.find(x=>x.key===rc.a)) rc.a = (aList.find(x=>x.d<=B.d)||aList[0]||{}).key||"";
+  const A=aList.find(x=>x.key===rc.a);
+  const lab=x=>`${STUDIOS[x.studio].label} · ${x.d.toLocaleDateString([], {weekday:"short"})} ${x.date}${x.slots.length?"":" · bookings not read yet"}`;
+  const opt=(l,sel)=>l.map(x=>`<option value="${esc(x.key)}"${x.key===sel?" selected":""}>${esc(lab(x))}</option>`).join("");
+  let out=head+`<div class="rcpick"><label class="f">1 · Upcoming class<select id="rcB">${opt(upList,rc.b)}</select></label>
+    <label class="f">2 · Routine you taught on<select id="rcA"${aList.length?"":" disabled"}>${aList.length?opt(aList,rc.a):`<option>No ${esc(STUDIOS[B.studio].label)} routines yet</option>`}</select></label>
+    <label class="rccross"><input type="checkbox" id="rcCross"${rc.cross?" checked":""}> Include routines from the other studio</label></div>`;
+  if(!A) return out+`</div>`;
+  const missing=[A,B].filter(x=>!x.slots.length);
+  if(missing.length) return out+`<div class="rcres wait"><b>Can't check yet</b><span>Bookings for ${missing.map(x=>esc(STUDIOS[x.studio].label+" "+x.date)).join(" and ")} haven't been read yet. This fills in automatically once they are.</span></div></div>`;
+  const ca=dayCodes(A), cb=dayCodes(B); const rep=[...ca].filter(c=>cb.has(c));
+  const names=(rosters._repeats&&rosters._repeats.names)||{};
+  const known=rep.map(c=>names[c]).filter(Boolean); const unknown=rep.length-known.length;
+  if(!rep.length) out+=`<div class="rcres ok"><b>OK to reuse</b><span>No client is booked on both days.</span></div>`;
+  else out+=`<div class="rcres bad"><b>${rep.length} repeat client${rep.length===1?"":"s"}</b><span>${esc(known.join(", "))}${unknown?`${known.length?", plus ":""}${unknown} whose name isn't stored`:""}</span></div>`;
+  if(A.studio!==B.studio) out+=`<p class="muted" style="font-size:12px">Different studios use different booking systems, so a client whose name is spelled differently in each won't be matched.</p>`;
+  out+=`<p class="muted" style="font-size:12px">Bookings for ${esc(B.date)} can still change before class.</p>`;
+  const slotRows=x=>x.slots.map(s=>{ const n=(s.codes||[]).filter(c=>(x===A?cb:ca).has(c)).length;
+    return `<tr><td><b>${esc(STUDIOS[x.studio].label)} ${esc(x.date)}</b></td><td class="times">${esc(s.time||"")}</td><td>${esc(String(s.booked ?? (s.codes||[]).length))}</td><td>${n?`<span class="pill none">${n} repeat${n===1?"":"s"}</span>`:`<span class="pill added">none</span>`}</td><td class="times">${esc(fmtRead(s.readAt))}</td></tr>`; }).join("");
+  out+=`<div class="classtable"><table><thead><tr><th>Day</th><th>Time</th><th>Booked</th><th>Repeats</th><th>Bookings read</th></tr></thead><tbody>${slotRows(B)}${slotRows(A)}</tbody></table></div>`;
+  return out+`</div>`;
+}
+function studioSegHTML(r){
+  return `<label class="f">Studio<div class="seg" role="group" aria-label="Studio">${Object.entries(STUDIOS).map(([k,v])=>`<button type="button" data-studio="${k}" class="${r.studio===k?"on":""}">${v.label} · ${v.machine}</button>`).join("")}</div></label>`;
+}
+// One choice for studio + class: every assigned class across both studios. Falls back to studio buttons + typed date.
+function classPickerHTML(r){
+  const sched = (schedule && schedule.classes || []).filter(c=>c.studio && c.date && STUDIOS[c.studio]);
+  const all = sched.filter(c=>openClass(c,r));
+  if(!sched.length) return studioSegHTML(r) + datesHTML(r);
+  const opts = []; const key = c=>c.studio+"|"+c.date;
+  all.forEach(c=>{ const o = opts.find(x=>key(x)===key(c)); if(o){ if(c.time && !o.times.includes(c.time)) o.times.push(c.time); } else opts.push({...c,times:c.time?[c.time]:[]}); });
+  const picked = String(r.dates||"").split(DSPLIT).map(x=>x.trim()).filter(Boolean);
+  picked.forEach(d=>{ if(!opts.some(o=>o.studio===r.studio&&o.date===d)) opts.unshift({studio:r.studio,date:d,times:[],old:true}); });
+  const upd = schedule.updatedAt ? new Date(schedule.updatedAt).toLocaleDateString([], {month:"numeric",day:"numeric"}) : "";
+  return `<div class="f classpick"><span>Class</span><div class="datechips" role="group" aria-label="Your assigned classes">${opts.map(c=>{ const on = c.studio===r.studio && picked.includes(c.date);
+    return `<button type="button" class="dchip ${on?"on":""}" data-studio="${c.studio}" data-date="${esc(c.date)}" aria-pressed="${on}"><em class="st ${c.studio}">${esc(STUDIOS[c.studio].label)}</em><b>${esc([c.day,c.date].filter(Boolean).join(" "))}</b><span>${c.old?"not on schedule":esc(c.times.join(", "))}</span></button>`; }).join("")}</div>
+    ${opts.length?"":`<span class="empty-note">Every class you're assigned to in the next 2 weeks already has a routine or a tab.</span>`}
+    <span class="tnote">Your assigned classes in the next 2 weeks that don't have a routine or tab yet${upd?` · schedule checked ${esc(upd)}`:""}. Tap a second date at the same studio to teach the routine twice.</span></div>`;
+}
+function datesHTML(r){
+  const list = (schedule && schedule.classes || []).filter(c=>c.studio===r.studio && c.date && openClass(c,r));
+  const picked = String(r.dates||"").split(DSPLIT).map(x=>x.trim()).filter(Boolean);
+  if(!list.length){
+    const why = !schedule ? "Your class schedule isn't loaded yet, so type the date." : `No assigned ${esc(STUDIOS[r.studio].label)} classes on the schedule right now. Type the date.`;
+    return `<label class="f" for="dates">Class date(s)<input id="dates" placeholder="12/4 or 12/4 & 12/5" value="${esc(r.dates)}"><span class="tnote">${why}</span></label>`;
+  }
+  const seen = new Set(); const opts = [];
+  list.forEach(c=>{ if(seen.has(c.date)){ const o=opts.find(x=>x.date===c.date); if(c.time && !o.times.includes(c.time)) o.times.push(c.time); return; } seen.add(c.date); opts.push({...c,times:c.time?[c.time]:[]}); });
+  picked.forEach(d=>{ if(!seen.has(d)){ seen.add(d); opts.unshift({date:d,old:true}); } });
+  const upd = schedule.updatedAt ? new Date(schedule.updatedAt).toLocaleDateString([], {month:"numeric",day:"numeric"}) : "";
+  return `<div class="f"><span>Class date(s)</span><div class="datechips" role="group" aria-label="Your assigned classes">${opts.map(c=>
+    `<button type="button" class="dchip ${picked.includes(c.date)?"on":""}" data-date="${esc(c.date)}" aria-pressed="${picked.includes(c.date)}"><b>${esc(c.date)}</b>${c.old?"<span>not on schedule</span>":`<span>${esc([c.day,(c.times||[]).join(", ")].filter(Boolean).join(" "))}</span>`}</button>`).join("")}</div>
+    <span class="tnote">Your assigned ${esc(STUDIOS[r.studio].label)} classes${upd?` · schedule checked ${esc(upd)}`:""}. Pick two to teach the same routine twice.</span></div>`;
+}
+function conflicts(r, target){
+  const out=[]; r.blocks.forEach(b=>{ if(b.linked && partnerOf(r,b)) return; b.moves.forEach(m=>{ if(!m.name.trim()) return;
+    const txt = moveCell(m); const hit = MISSING[target].find(x=>x.re.test(txt)); if(hit) out.push({b,m,why:hit.why,soft:!!hit.soft}); }); });
+  return out;
+}
+function reuseHTML(r){
+  const other = otherOf(r); if(!other) return ""; const O = STUDIOS[other];
+  if(r.reuseAnswered && !ui.reuse) return "";
+  if(!ui.reuse) return `<div class="reuse"><b>Teach this routine at ${othersOf(r.studio).length>1?"another studio":esc(O.label)} too?</b>
+    <div class="row">${othersOf(r.studio).map(k=>`<button type="button" class="btn primary" data-act="reuseyes" data-target="${esc(k)}">Yes, set up ${esc(STUDIOS[k].label)}</button>`).join("")}<button type="button" class="btn" data-act="reuseno">No</button></div></div>`;
+  const cs = conflicts(r, other);
+  const dates = (schedule&&schedule.classes||[]).filter(c=>c.studio===other && openClass(c,{id:null})).map(c=>c.date).filter((d,i,a)=>a.indexOf(d)===i);
+  return `<div class="reuse"><b>Reuse at ${esc(O.label)} · ${esc(O.machine)}</b>
+    ${cs.length?`<div class="why" style="font-size:14px">${cs.length} move${cs.length>1?"s":""} may not work at ${esc(O.label)}. Swap, drop or confirm ${cs.length>1?"each one":"it"} first.</div>`:`<div class="muted" style="font-size:13px">Every move works at ${esc(O.label)}. Tensions will be filled from ${esc(O.label)}'s own history, never copied.</div>`}
+    ${cs.map(c=>{ const sw = ui.reuse.swaps[c.m.id]||{}; return `<div class="conf"><span><b>${esc(moveCell(c.m))}</b> <span class="muted">· ${esc(c.b.name)}</span></span><span class="why">${esc(c.why)}</span>
+      <input list="dl-${other}" placeholder="Replace with… (type to search ${esc(O.label)} moves)" value="${esc(sw.name||"")}" data-swap="${c.m.id}" ${sw.drop?"disabled":""} aria-label="Replacement for ${esc(c.m.name)}">
+      <label class="link"><input type="checkbox" data-drop="${c.m.id}" ${sw.drop?"checked":""}> Drop this move at ${esc(O.label)}</label>
+      ${c.soft?`<label class="link"><input type="checkbox" data-keep="${c.m.id}" ${sw.keep?"checked":""}> Keep it, it works at ${esc(O.label)}</label>`:""}</div>`; }).join("")}
+    ${dates.length?`<label class="f">${esc(O.label)} class<select id="reuseDate"><option value="">Pick a date</option>${dates.map(d=>`<option ${ui.reuse.date===d?"selected":""}>${esc(d)}</option>`).join("")}</select></label>`:""}
+    <div class="row"><button type="button" class="btn primary" data-act="reusemake" ${cs.every(c=>{const sw=ui.reuse.swaps[c.m.id]||{}; return sw.drop||(c.soft&&sw.keep)||(sw.name||"").trim();})?"":"disabled"}>Create ${esc(O.label)} version</button><button type="button" class="btn" data-act="reusecancel">Cancel</button></div></div>`;
+}
+function makeReuse(r){
+  const other = otherOf(r); if(!other) return;
+  const swaps = ui.reuse.swaps;
+  const c = JSON.parse(JSON.stringify(r)); c.id="r"+Date.now().toString(36)+uid().slice(0,4); c.studio=other;
+  c.status="draft"; c.sheetTab=""; c.createdAt=c.updatedAt=Date.now(); c.copiedFrom=r.id; c.dates=ui.reuse.date||""; delete c.reuseAnswered;
+  c.blocks.forEach(b=>{ b.moves = b.moves.filter(m=>!(swaps[m.id]&&swaps[m.id].drop)).map(m=>{ const sw=swaps[m.id]; if(sw&&sw.name&&sw.name.trim()){ m.name=sw.name.trim(); m.variations=[]; normMove(m); } return m; });
+    b.id=uid(); b.moves.forEach(m=>m.id=uid()); });
+  retension(c);
+  r.reuseAnswered=true; r.updatedAt=Date.now(); persist(r);
+  routines[c.id]=c; currentId=c.id; ui.reuse=null; persist(c); render();
+}
+function blockHTML(r,b,i,dur){
+  const kind = kindOf(b.name), partner = partnerOf(r,b), linked = b.linked && partner;
+  const moves = linked ? partner.moves : b.moves;
+  const opts = BLOCK_NAMES.includes(b.name) ? BLOCK_NAMES : [b.name,...BLOCK_NAMES];
+  const need = minFor(r,b);
+  return `<section class="block ${linked?"linked":""}" data-kind="${kind}" data-block="${b.id}" aria-label="${esc(b.name)} block">
+    <div class="bhead">
+      <span class="drag" title="Drag to move this block" aria-hidden="true">⠿</span>
+      <select class="bname" data-f="bname" aria-label="Block name">${opts.map(n=>`<option ${n===b.name?"selected":""}>${esc(n)}</option>`).join("")}</select>
+      <span class="dur" title="Block length. Later blocks shift with it."><button type="button" data-act="durdown" aria-label="One minute shorter">−</button><span>${esc(dur)} min</span><button type="button" data-act="durup" aria-label="One minute longer">+</button></span>
+      <label class="endmin">ends at <input type="number" min="1" max="60" data-f="end" value="${esc(b.end)}" aria-label="Minute this block ends"></label>
+      ${dur<need?`<span class="minnote">needs ${need} min</span>`:""}
+      ${PAIR[b.name] ? `<label class="link"><input type="checkbox" data-f="linked" ${b.linked?"checked":""} ${partner?"":"disabled"}> Same as ${esc(PAIR[b.name])}</label>`:""}
+      <span class="sp"></span>
+      <button type="button" class="btn small ghost" data-act="up" ${i===0?"disabled":""} aria-label="Move block up">↑</button>
+      <button type="button" class="btn small ghost" data-act="down" ${i===r.blocks.length-1?"disabled":""} aria-label="Move block down">↓</button>
+      <button type="button" class="btn small ghost" data-act="delblock" aria-label="Remove block">✕</button>
+    </div>
+    <div class="moves">${moves.map((m,j)=>moveHTML(r,b,m,j,linked)).join("")}</div>
+    ${linked ? `<div class="move muted" style="display:block;font-size:13px">Copies ${esc(partner.name)} automatically. Untick “Same as” to change moves or tensions for this side.</div>`
+      : `<div class="move" style="display:block"><button type="button" class="btn small" data-act="addmove">+ Move</button></div>`}
+  </section>`;
+}
+
+function moveHTML(r,b,m,j,linked){
+  const ro = linked ? "readonly tabindex=-1" : "";
+  const look = m.name ? lookupFor(r.studio, m) : null;
+  let note = "";
+  if(m.name){
+    if(!m.tension) note = look && look.tension ? `<span class="tnote">Last: ${esc(look.tension)} (${esc(look.date)})</span>` : `<span class="tnote need">No past tension at ${esc(STUDIOS[r.studio].label)}. Set it.</span>`;
+    else if(m.tSrc) note = `<span class="tnote">From ${esc(m.tSrc)}</span>`;
+  }
+  const need = m.name && !m.tension ? "need" : "";
+  return `<div class="move" data-move="${m.id}">
+    <div class="num" title="${linked?"":"Drag to reorder"}">${j+1}</div>
+    <div class="mcol">
+      <input list="dl-${r.studio}" placeholder="Move name" value="${esc(m.name)}" data-f="name" ${ro} aria-label="Move ${j+1} name">
+      ${musHTML(m,linked)}
+      ${(m.variations||[]).map((v,k)=>`<div class="step"><span>+ variation ${k+1}</span><input value="${esc(v)}" data-f="var" data-k="${k}" ${ro} list="dlv-${r.studio}" placeholder="e.g. Hip Dips" aria-label="Variation ${k+1}">${linked?"":`<button type="button" class="btn small ghost" data-act="delvar" data-k="${k}" aria-label="Remove variation ${k+1}">✕</button>`}</div>`).join("")}
+      ${linked?"":`<div class="addrow"><button type="button" class="btn small ghost" data-act="addvar">+ variation</button></div>`}
+    </div>
+    <div class="tcol">
+      <input class="${need}" placeholder="Tension" value="${esc(m.tension)}" data-f="tension" ${ro} aria-label="Tension for move ${j+1}" autocomplete="off">
+      ${note}
+    </div>
+    <div class="mact">${linked?"":`
+      <button type="button" class="btn small ghost" data-act="mup" ${j===0?"disabled":""} aria-label="Move up">↑</button>
+      <button type="button" class="btn small ghost" data-act="mdown" aria-label="Move down">↓</button>
+      <button type="button" class="btn small ghost" data-act="delmove" aria-label="Remove move">✕</button>`}
+    </div>
+  </div>`;
+}
+
+function datalists(){
+  let el = document.getElementById("datalists");
+  if(!el){ el = document.createElement("div"); el.id="datalists"; el.hidden = true; document.body.appendChild(el); }
+  el.innerHTML = Object.keys(STUDIOS).map(s=>{
+    const l = libs[s]; const idx = libIndex(s); const names = idx ? [...idx.values()].filter(e=>e.key.startsWith("base:")).map(e=>e.name).sort((a,b)=>a.localeCompare(b)) : [];
+    const vl = l&&l._vars ? `<datalist id="dlv-${s}">${l._vars.map(v=>`<option value="${esc(v)}"></option>`).join("")}</datalist>` : "";
+    return `<datalist id="dl-${s}">${names.map(n=>{ const mm=muscleFor(n); return `<option value="${esc(n)}" label="${esc(mm?mm.pri.join(", ")+(mm.sec.length?" (+ "+mm.sec.join(", ")+")":""):"muscles not mapped yet")}"></option>`; }).join("")}</datalist>` + vl;
+  }).join("") + `<datalist id="dl-muscles">${Object.keys(HEAT_MAP).map(k=>`<option value="${esc(k)}"></option>`).join("")}</datalist>`;
+}
+
+// ---------- checks + preview ----------
+function checks(r){
+  const out = []; const names = r.blocks.map(b=>b.name);
+  const add = (lvl,txt)=>out.push([lvl,txt]);
+  add(names[0]==="Core"?"ok":"bad", names[0]==="Core"?"Starts with Core":"First block should be Core");
+  add(names[names.length-1]==="Core"?"ok":"bad", names[names.length-1]==="Core"?"Ends with Core":"Last block should be Core");
+  for(const n of ["Left Leg","Right Leg","Left Oblique","Right Oblique"]) if(!names.includes(n)) add("bad",`Missing ${n}`);
+  if(["Left Leg","Right Leg","Left Oblique","Right Oblique"].every(n=>names.includes(n))) add("ok","Legs and obliques on both sides");
+  const hasArms = names.includes("Arms") || (names.includes("Left Arm") && names.includes("Right Arm"));
+  if(names.includes("Left Arm") !== names.includes("Right Arm")) add("bad","Single-arm work is only on one side");
+  else add(hasArms?"ok":"bad", hasArms?"Arms included":"Missing Arms");
+  // timing
+  const ds = durations(r);
+  if(ds.some(d=>d<=0)) add("bad","Every block needs at least 1 minute (end minutes must go up block by block)");
+  const last = Number(r.blocks[r.blocks.length-1]?.end)||0;
+  if(last!==CLASS_MIN) add("bad", last<CLASS_MIN ? `Class ends at minute ${last}: ${CLASS_MIN-last} min still to place` : `Class runs to minute ${last}: ${last-CLASS_MIN} min over 45`);
+  const short = r.blocks.map((b,i)=>({b,d:ds[i],need:minFor(r,b)})).filter(x=>x.d>0 && x.d<x.need);
+  short.forEach(x=>add("bad",`${x.b.name}: ${x.need/minPerMove(kindOf(x.b.name))} moves need ${x.need} min (${kindOf(x.b.name)==="legs"?"2 per leg move":"1 per move"}), it has ${x.d}`));
+  if(last===CLASS_MIN && !short.length && !ds.some(d=>d<=0)) add("ok","45 minutes, every block long enough for its moves");
+  let missingName=0, missingT=[], hasR=false;
+  r.blocks.forEach(b=>effMoves(r,b).forEach(m=>{ if(!m.name.trim()) missingName++; else if(!m.tension.trim()) missingT.push(m.name); if(/\dR\b|\bR$/.test(m.tension.replace(/\s/g,""))) hasR=true; }));
+  if(missingName) add("warn",`${missingName} empty move row${missingName>1?"s":""} (left out of the sheet)`);
+  if(missingT.length) add("bad",`Needs tension: ${[...new Set(missingT)].join(", ")}`);
+  else add("ok","Every move has a tension");
+  const gaps=unmappedMoves(r);
+  if(gaps.length) add("warn",`Muscles not mapped yet: ${gaps.join(", ")}. Use “Add muscles” under the move so the sheet and heat map include them.`);
+  else if(r.blocks.some(b=>effMoves(r,b).some(m=>m.name&&m.name.trim()))) add("ok","Every move has its muscles mapped");
+  if(!r.dates.trim()) add("bad","Add the class date");
+  if(!STUDIOS[r.studio].colors.includes("R") && hasR) add("warn","Red springs at "+STUDIOS[r.studio].label+"? Double-check.");
+  return out;
+}
+function rowsFor(r){
+  const rows = [];
+  r.blocks.forEach(b=>{
+    const ms = effMoves(r,b).filter(m=>m.name.trim());
+    ms.forEach((m,i)=>rows.push({block:i===0?b.name:"", move:moveCell(m), tension:m.tension, time:i===0?String(b.end):"", kind:kindOf(b.name), first:i===0, span:ms.length}));
+  });
+  return rows;
+}
+function clockHTML(r){
+  const ds = durations(r); const total = ds.reduce((a,b)=>a+Math.max(0,b),0); const span = Math.max(CLASS_MIN,total)||CLASS_MIN;
+  const segs = r.blocks.map((b,i)=>{ const d=Math.max(0,ds[i]); if(!d) return "";
+    return `<div class="tseg ${kindOf(b.name)}" style="width:${d/span*100}%" title="${esc(b.name)} · ${d} min · ends ${esc(b.end)}">${d>=3?esc(b.end):""}</div>`; }).join("");
+  return `<h2>Class clock</h2><div class="clock ${total===CLASS_MIN?"ok":"bad"}">${total} / ${CLASS_MIN} min</div>
+    <div class="timeline" role="img" aria-label="Block lengths across the class">${segs}</div>
+    <div class="ticks"><span>0</span><span>15</span><span>30</span><span>45</span></div>`;
+}
+function renderSide(){
+  const r = routines[currentId]; if(!r) return;
+  const cs = checks(r);
+  const blocking = cs.filter(c=>c[0]==="bad").length;
+  $("#checksPanel").innerHTML = clockHTML(r) + `<ul class="checks">${cs.map(([l,t])=>`<li class="${l}"><span class="i">${l==="ok"?"✓":l==="warn"?"!":"✕"}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
+  const hp=$("#heatPanel"); if(hp) hp.innerHTML = heatPanelHTML(r);
+  const rows = rowsFor(r);
+  $("#preview").innerHTML = `<table class="sheet"><thead><tr><th>Block</th><th>Move</th><th>Target Muscle Group</th><th>Tension</th><th>Time</th></tr></thead><tbody>${
+    rows.map(x=>`<tr class="${x.kind} ${x.first?"first":""}">${x.first?`<td class="b" rowspan="${x.span}">${esc(x.block)}</td>`:""}<td>${esc(x.move)}</td><td class="mcell">${esc(muscleText(x.move))}</td><td class="${x.tension?"":"empty"}">${esc(x.tension||"—")}</td>${x.first?`<td rowspan="${x.span}">${esc(x.time)}</td>`:""}</tr>`).join("")
+  }</tbody>${heatRecap(r)?`<tfoot><tr><td class="b">Muscle Recap</td><td colspan="4" class="recap">${esc(heatRecap(r))}</td></tr></tfoot>`:""}</table>`;
+  const sent = r.status==="ready", added = r.status==="added";
+  $("#actions").innerHTML = `
+    <h2>Finish</h2>
+    ${added?`<div class="banner ok">Added to the ${esc(STUDIOS[r.studio].label)} sheet${r.sheetTab?` as tab “${esc(r.sheetTab)}”`:""}. Editing it again marks it as a draft. <button type="button" class="btn small" data-act="startnext">Start next routine</button></div>`:""}
+    ${sent?`<div class="banner warn">Sent. Tell Claude “routine ready” in the project chat and it will add the tab.</div>`:""}
+    <div class="row">
+      <button type="button" class="btn primary" data-act="send" ${blocking||sent||added?"disabled":""}>${sent?"Sent to Claude":"Send to Claude"}</button>
+      ${othersOf(r.studio).map(k=>`<button type="button" class="btn" data-act="reuseyes" data-target="${esc(k)}">Reuse at ${esc(STUDIOS[k].label)}</button>`).join("")}
+    </div>
+    ${(sent||added||ui.reuse)?reuseHTML(r):""}
+    ${blocking&&!added?`<span class="muted" style="font-size:13px">Fix the ✕ checks to send.</span>`:""}
+    <div class="row"><button type="button" class="btn small ghost" data-act="duplicate">Duplicate</button><button type="button" class="btn small ghost" data-act="delete">Delete routine</button></div>
+    <div id="confirmDel"></div>`;
+}
+function refreshBlockHeads(r){ // update duration readouts without a full re-render (keeps typing focus)
+  const ds = durations(r);
+  r.blocks.forEach((b,i)=>{ const el=document.querySelector(`[data-block="${b.id}"] .dur span`); if(el) el.textContent = ds[i]+" min"; });
+}
+
+// ---------- springs popover ----------
+function showSprings(input){
+  closeSprings();
+  const r = routines[currentId]; const mEl = input.closest("[data-move]"); if(!r||!mEl) return;
+  const {b,m} = find(r, input.closest("[data-block]").dataset.block, mEl.dataset.move);
+  if(!m || input.readOnly) return;
+  const look = m.name ? lookupFor(r.studio, m) : null;
+  const hist = look && look.all ? [...new Map(look.all.map(u=>[u.tension,u])).values()].slice(0,4) : [];
+  const pop = document.createElement("div"); pop.className="springs"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Spring picker");
+  let count = "1";
+  pop.innerHTML = `
+    ${hist.length?`<div class="lbl">Used before at ${esc(STUDIOS[r.studio].label)}</div><div class="row">${hist.map(u=>`<button type="button" class="sp-c" data-hist="${esc(u.tension)}" data-date="${esc(u.date)}">${esc(u.tension)} · ${esc(u.date)}</button>`).join("")}</div>`:`<div class="lbl">${m.name?`No past tension for this move at ${esc(STUDIOS[r.studio].label)}`:"Pick springs"}</div>`}
+    <div class="lbl">How many</div><div class="row">${COUNTS.map(c=>`<button type="button" class="sp-c ${c===count?"on":""}" data-count="${c}">${c}</button>`).join("")}</div>
+    <div class="lbl">Add spring</div><div class="row">${STUDIOS[r.studio].colors.map(c=>`<button type="button" class="sp-c" data-color="${c}"><span class="dot ${c}"></span>${COLOR_NAMES[c]}</button>`).join("")}</div>
+    <div class="row"><button type="button" class="sp-c" data-clear>Clear</button><button type="button" class="sp-c" data-done>Done</button></div>`;
+  input.parentElement.appendChild(pop); openSprings = {pop,input};
+  pop.addEventListener("mousedown", e=>e.preventDefault());
+  pop.addEventListener("click", e=>{
+    const t = e.target.closest("button"); if(!t) return;
+    if(t.dataset.count){ count = t.dataset.count; pop.querySelectorAll("[data-count]").forEach(x=>x.classList.toggle("on",x===t)); return; }
+    if(t.dataset.color){ m.tension = (m.tension.trim()? m.tension.trim()+" ":"") + count + t.dataset.color; m.tSrc=""; }
+    if(t.dataset.hist){ m.tension = t.dataset.hist; m.tSrc = t.dataset.date; }
+    if("clear" in t.dataset){ m.tension=""; m.tSrc=""; }
+    input.value = m.tension; scheduleSave(r); renderSide(); refreshNote(input, r, m);
+    if("done" in t.dataset || t.dataset.hist){ closeSprings(); }
+  });
+}
+function closeSprings(){ if(openSprings){ openSprings.pop.remove(); openSprings=null; } }
+function refreshNote(input, r, m){
+  const col = input.closest(".tcol"); const old = col.querySelector(".tnote"); if(old) old.remove();
+  input.classList.toggle("need", !!(m.name && !m.tension));
+  const look = m.name ? lookupFor(r.studio,m) : null; let html="";
+  if(m.name){ if(!m.tension) html = look&&look.tension?`<span class="tnote">Last: ${esc(look.tension)} (${esc(look.date)})</span>`:`<span class="tnote need">No past tension at ${esc(STUDIOS[r.studio].label)}. Set it.</span>`; else if(m.tSrc) html=`<span class="tnote">From ${esc(m.tSrc)}</span>`; }
+  if(html) input.insertAdjacentHTML("afterend", html);
+}
+
+// ---------- helpers ----------
+function find(r, bid, mid){
+  const b = r.blocks.find(x=>x.id===bid); if(!b) return {};
+  const m = mid ? b.moves.find(x=>x.id===mid) : null; return {b,m};
+}
+function autofill(r, m){
+  if(!m.name || m.tension) return;
+  const look = lookupFor(r.studio, m);
+  if(look && look.tension){ m.tension = look.tension; m.tSrc = look.date; }
+}
+function retension(r){ // after studio switch / copy: re-look-up every move in the new studio
+  r.blocks.forEach(b=>b.moves.forEach(m=>{ m.tension=""; m.tSrc=""; autofill(r,m); }));
+}
+function applyTemplate(r, key){
+  const old = r.blocks;
+  r.blocks = TEMPLATES[key].blocks.map(([n,e])=>{
+    const i = old.findIndex(b=>b.name===n); if(i>=0){ const b = old.splice(i,1)[0]; b.end=e; return b; }
+    return newBlock(n,e);
+  });
+  r.template = key;
+}
+
+// ---------- events ----------
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button,[data-open]");
+  if(openSprings && !e.target.closest(".springs") && !(e.target===openSprings.input)) closeSprings();
+  if(!t) return;
+  if(t.dataset.view){ view=t.dataset.view; render(); return; }
+  if(t.dataset.modc){ modCond=t.dataset.modc; render(); return; }
+  if(t.dataset.usert){ const src=routines[t.dataset.usert]; const [st,dt]=t.dataset.target.split("|"); if(!src) return;
+    if(src.studio===st){ const c=JSON.parse(JSON.stringify(src)); c.id="r"+Date.now().toString(36)+uid().slice(0,4); c.status="draft"; c.sheetTab=""; c.createdAt=c.updatedAt=Date.now(); c.copiedFrom=src.id; c.dates=dt; delete c.reuseAnswered;
+      c.blocks.forEach(b=>{ b.id=uid(); b.moves.forEach(m=>m.id=uid()); }); retension(c); routines[c.id]=c; currentId=c.id; ui.reuse=null; persist(c); }
+    else { currentId=src.id; ui.reuse={swaps:{},date:dt}; }
+    view="create"; render(); const rv=document.querySelector(".reuse"); if(rv&&src.studio!==st) rv.scrollIntoView({block:"center"}); else window.scrollTo(0,0); return; }
+  if(t.dataset.append){ const [st,src,dt]=t.dataset.append.split("|"); const srcRt=Object.values(routines).find(o=>o.studio===st&&o.kind!=="append"&&!o._unsaved&&String(o.dates||"").split(DSPLIT).includes(src));
+    const title=(sheetTitleOf[st]&&sheetTitleOf[st][src]) || (srcRt&&srcRt.sheetTab) || src;
+    const a={id:"r"+Date.now().toString(36)+uid().slice(0,4), kind:"append", studio:st, dates:dt, appendTo:title, sourceDate:src, copiedFrom:srcRt?srcRt.id:"", newTabName:(/★/.test(title) ? title.replace(/\s*★+\s*$/,"")+" & "+dt+" ★" : title+" & "+dt), blocks:[], notes:"", status:"ready", createdAt:Date.now(), updatedAt:Date.now()};
+    routines[a.id]=a; persist(a); render(); return; }
+  if(t.dataset.undoappend){ const id=t.dataset.undoappend; const a=routines[id]; if(!a||a.kind!=="append"||a.status==="added") return; delete routines[id];
+    if(db) db.collection("routines").doc(id).delete().catch(()=>setSave("Couldn't undo. Try again.")); render(); return; }
+  if(t.dataset.useinspo){ const id=t.dataset.useinspo, c=inspo[id]; if(!c) return;
+    const studio=(routines[currentId]&&routines[currentId].studio)||SKEYS[0]; const r0=routineFromInspo(c,studio);
+    routines[r0.id]=r0; currentId=r0.id; persist(r0);
+    inspo[id]={...c, usedAt:new Date().toISOString(), usedRoutineId:r0.id};
+    if(db) db.collection("inspo").doc(id).set(JSON.parse(JSON.stringify(inspo[id]))).catch(()=>setSave("Couldn't take that class off the Inspo list. Try again."));
+    view="create"; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.inspo){ inspoOpen = inspoOpen===t.dataset.inspo ? null : t.dataset.inspo; render(); return; }
+  if(t.dataset.revf){ revFilter=t.dataset.revf; render(); return; }
+  if(t.dataset.cal){ calApply(t.dataset.cal); return; }
+  if(t.id==="calRetry"){ loadCal(true); return; }
+  if(t.id==="calAll"){ (async()=>{ const today=new Date(); today.setHours(0,0,0,0); for(const [k,x] of Object.entries(calRows)){ if(x.d<today) continue; const c=calStatus(x); if(c&&c.plan&&c.k!=="ok"){ await calApply(k); if(calState.status==="error") break; } } })(); return; }
+  if(t.id==="sheetRetry"){ checkSheets(); return; }
+  if(t.dataset.plan){ const [st,dt]=t.dataset.plan.split("|"); const r0=Object.assign(newRoutine(st),{dates:dt}); routines[r0.id]=r0; currentId=r0.id; view="create"; persist(r0); render(); return; }
+  if(t.dataset.open){ currentId = t.dataset.open; ui.reuse=null; if(t.dataset.goview) view="create"; render(); return; }
+  if(t.id==="newBtn"){ const r = newRoutine(routines[currentId]?.studio); routines[r.id]=r; currentId=r.id; persist(r); render(); $("#dates")?.focus(); return; }
+  const r = routines[currentId]; if(!r) return;
+  if(t.dataset.date && t.dataset.studio && t.dataset.studio!==r.studio){
+    r.studio = t.dataset.studio; retension(r); r.dates = t.dataset.date; ui.reuse=null; scheduleSave(r); render(); return; }
+  if(t.dataset.date){
+    const order = [...document.querySelectorAll(".dchip")].filter(x=>!x.dataset.studio||x.dataset.studio===r.studio).map(x=>x.dataset.date);
+    let picked = String(r.dates||"").split(DSPLIT).map(x=>x.trim()).filter(Boolean);
+    picked = picked.includes(t.dataset.date) ? picked.filter(d=>d!==t.dataset.date) : picked.concat(t.dataset.date);
+    picked.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+    r.dates = picked.join(" & "); scheduleSave(r); render(); return; }
+  if(t.dataset.studio && t.dataset.studio!==r.studio){ r.studio = t.dataset.studio; retension(r); scheduleSave(r); render(); return; }
+  if(t.dataset.addblock){
+    const ds = durations(r); const at = Math.max(r.blocks.length-1,0);
+    r.blocks.splice(at,0,newBlock(t.dataset.addblock, "")); ds.splice(at,0,DEFAULT_DUR[kindOf(t.dataset.addblock)]); setEnds(r,ds);
+    r.template="custom"; scheduleSave(r); render(); return; }
+  const act = t.dataset.act; if(!act) return;
+  const bEl = t.closest("[data-block]"), mEl = t.closest("[data-move]");
+  const {b,m} = bEl ? find(r, bEl.dataset.block, mEl&&mEl.dataset.move) : {};
+  const bi = b ? r.blocks.indexOf(b) : -1;
+  switch(act){
+    case "up": if(bi>0) moveBlock(r,bi,bi-1); break;
+    case "down": if(bi<r.blocks.length-1) moveBlock(r,bi,bi+1); break;
+    case "delblock": { const ds=durations(r); r.blocks.splice(bi,1); ds.splice(bi,1); setEnds(r,ds); r.template="custom"; } break;
+    case "durup": { const ds=durations(r); ds[bi]=Math.max(0,ds[bi])+1; setEnds(r,ds); r.template="custom"; } break;
+    case "durdown": { const ds=durations(r); if(ds[bi]>1){ ds[bi]--; setEnds(r,ds); r.template="custom"; } } break;
+    case "addmove": b.moves.push(newMove()); break;
+    case "delmove": b.moves.splice(b.moves.indexOf(m),1); break;
+    case "mup": { const i=b.moves.indexOf(m); if(i>0) [b.moves[i-1],b.moves[i]]=[b.moves[i],b.moves[i-1]]; } break;
+    case "mdown": { const i=b.moves.indexOf(m); if(i<b.moves.length-1) [b.moves[i+1],b.moves[i]]=[b.moves[i],b.moves[i+1]]; } break;
+    case "addvar": m.variations=(m.variations||[]).concat(""); break;
+    case "addmus": m._musOpen=t.dataset.part; render(); { const f=document.querySelector(`[data-move="${m.id}"] [data-mus="pri"]`); if(f) f.focus(); } return;
+    case "cancelmus": delete m._musOpen; render(); return;
+    case "savemus": { const box=t.closest(".musform"); const list=k=>box.querySelector(`[data-mus="${k}"]`).value.split(/\s*,\s*/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+      const pri=list("pri"), sec=list("sec").filter(x=>!pri.includes(x)).slice(0,Math.max(0,3-pri.length)), note=box.querySelector('[data-mus="note"]').value.trim();
+      if(!pri.length){ box.querySelector('[data-mus="pri"]').focus(); return; }
+      customMus[moveKey(m._musOpen)]={pri,sec,note,name:m._musOpen,at:Date.now()}; delete m._musOpen;
+      if(db) db.doc("muscles/custom").set({map:customMus, updatedAt:Date.now()}).catch(e=>banner("Couldn't save the muscles: "+esc(e&&e.message||"error")));
+      datalists(); scheduleSave(r); render(); return; }
+    case "delvar": m.variations.splice(Number(t.dataset.k),1); break;
+    case "send": r.status="ready"; r.sentAt=Date.now(); r.updatedAt=Date.now(); persist(r); render(); return;
+    case "reuseyes": if(t.dataset.target) ui.target=t.dataset.target; ui.reuse={swaps:{},date:""}; renderSide(); return;
+    case "reuseno": r.reuseAnswered=true; ui.reuse=null; persist(r); renderSide(); return;
+    case "reusecancel": ui.reuse=null; renderSide(); return;
+    case "reusemake": makeReuse(r); return;
+    case "copyother": {
+      const c = JSON.parse(JSON.stringify(r)); c.id="r"+Date.now().toString(36)+uid().slice(0,4); c.studio = otherOf(r); if(!c.studio) return;
+      c.status="draft"; c.sheetTab=""; c.createdAt=c.updatedAt=Date.now(); c.copiedFrom=r.id;
+      c.blocks.forEach(b=>{ b.id=uid(); b.moves.forEach(m=>m.id=uid()); }); retension(c);
+      routines[c.id]=c; currentId=c.id; persist(c); render(); return; }
+    case "duplicate": {
+      const c = JSON.parse(JSON.stringify(r)); c.id="r"+Date.now().toString(36)+uid().slice(0,4); c.status="draft"; c.sheetTab=""; c.dates=""; c.createdAt=c.updatedAt=Date.now();
+      c.blocks.forEach(b=>{ b.id=uid(); b.moves.forEach(m=>m.id=uid()); });
+      routines[c.id]=c; currentId=c.id; persist(c); render(); $("#dates")?.focus(); return; }
+    case "delete": $("#confirmDel").innerHTML = `<div class="banner warn">Delete this routine from the builder? The sheet tab isn't touched. <button type="button" class="btn small" data-act="reallydelete">Delete</button> <button type="button" class="btn small" data-act="canceldel">Keep</button></div>`; return;
+    case "startnext": { const fresh = Object.values(routines).find(x=>x._unsaved) || Object.assign(newRoutine(r.studio), {_unsaved:true}); routines[fresh.id]=fresh; currentId=fresh.id; render(); $("#dates")?.focus(); return; }
+    case "canceldel": $("#confirmDel").innerHTML=""; return;
+    case "reallydelete": {
+      const id = r.id; delete routines[id]; currentId = Object.keys(routines)[0]||null;
+      if(db) db.collection("routines").doc(id).delete().catch(()=>setSave("Couldn't delete. Try again."));
+      else try{ localStorage.removeItem("rb_"+id); }catch(_){}
+      render(); return; }
+  }
+  scheduleSave(r); render();
+});
+
+document.addEventListener("input", e=>{
+  const t = e.target; const r = routines[currentId]; if(!r) return;
+  if(t.id==="dates"){ r.dates = t.value; scheduleSave(r); renderList(); renderSide(); return; }
+  if(t.id==="notes"){ r.notes = t.value; scheduleSave(r); return; }
+  if(t.dataset.swap && ui.reuse){ (ui.reuse.swaps[t.dataset.swap]=ui.reuse.swaps[t.dataset.swap]||{}).name=t.value;
+    const btn=document.querySelector('[data-act="reusemake"]'); const other=otherOf(r);
+    if(btn) btn.disabled = !conflicts(r,other).every(c=>{const sw=ui.reuse.swaps[c.m.id]||{}; return sw.drop||(c.soft&&sw.keep)||(sw.name||"").trim();}); return; }
+  const bEl = t.closest("[data-block]"); if(!bEl || !t.dataset.f) return;
+  const mEl = t.closest("[data-move]"); const {b,m} = find(r, bEl.dataset.block, mEl&&mEl.dataset.move);
+  if(mEl && m && (t.dataset.f==="name"||t.dataset.f==="var")) setTimeout(()=>{ const box=mEl.querySelector(".mus"); if(box) box.outerHTML=musHTML(m); },0);
+  if(!b) return;
+  switch(t.dataset.f){
+    case "end": b.end = t.value===""?"":Number(t.value); r.template="custom"; refreshBlockHeads(r); break;
+    case "name": if(!m) return; m.name = t.value; break;
+    case "var": if(!m) return; m.variations[Number(t.dataset.k)] = t.value; break;
+    case "tension": if(!m) return; m.tension = t.value; m.tSrc=""; refreshNote(t,r,m); break;
+  }
+  scheduleSave(r); renderSide();
+});
+
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.id==="rcA"){ rc.a=t.value; render(); return; }
+  if(t.id==="rcB"){ rc.b=t.value; render(); return; }
+  if(t.id==="rcCross"){ rc.cross=t.checked; render(); return; }
+  const r = routines[currentId]; if(!r) return;
+  if(t.dataset.keep && ui.reuse){ (ui.reuse.swaps[t.dataset.keep]=ui.reuse.swaps[t.dataset.keep]||{}).keep=t.checked; renderSide(); return; }
+  if(t.dataset.drop && ui.reuse){ (ui.reuse.swaps[t.dataset.drop]=ui.reuse.swaps[t.dataset.drop]||{}).drop=t.checked; renderSide(); return; }
+  if(t.id==="reuseDate" && ui.reuse){ ui.reuse.date=t.value; return; }
+  if(t.id==="tpl"){ if(t.value!=="custom") applyTemplate(r,t.value); else r.template="custom"; scheduleSave(r); render(); return; }
+  const bEl = t.closest("[data-block]"); if(!bEl) return;
+  const mEl = t.closest("[data-move]"); const {b,m} = find(r, bEl.dataset.block, mEl&&mEl.dataset.move);
+  if(t.dataset.f==="bname"){ b.name=t.value; b.linked = !!PAIR[b.name] && !!partnerOf(r,b) && b.moves.every(x=>!x.name); r.template="custom"; scheduleSave(r); render(); return; }
+  if(t.dataset.f==="linked"){
+    if(!t.checked && b.linked){ const p = partnerOf(r,b); if(p) b.moves = JSON.parse(JSON.stringify(p.moves)).map(x=>({...x,id:uid()})); }
+    b.linked = t.checked; scheduleSave(r); render(); return; }
+  if(t.dataset.f==="end"){ render(); return; }
+  if((t.dataset.f==="name"||t.dataset.f==="var") && m){
+    if(t.dataset.f==="name") normMove(m);   // "Saw --> Kneeling Crunch" typed in one box becomes Saw + variation
+    if(!m.tension || m.tSrc){ m.tension=""; m.tSrc=""; } autofill(r,m); scheduleSave(r); render(); }
+});
+
+document.addEventListener("focusin", e=>{
+  const t = e.target;
+  if(t.dataset && t.dataset.f==="tension") showSprings(t);
+  else if(openSprings && !t.closest(".springs")) closeSprings();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSprings(); });
+
+// ---------- hero skyline (generated, so it stays light) ----------
+function drawSkyline(){
+  const svg=document.getElementById("skyline"); if(!svg) return; const ns="http://www.w3.org/2000/svg";
+  let seed=11; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  const layers=[{fill:"#7a2a8f",h:[40,120],w:[20,46],win:"#ffb3e6",o:.85},{fill:"#3d1466",h:[30,150],w:[24,60],win:"#5ff2ff",o:1}];
+  layers.forEach(L=>{ let x=-10; while(x<1010){ const w=L.w[0]+rnd()*(L.w[1]-L.w[0]); const h=L.h[0]+rnd()*(L.h[1]-L.h[0]);
+      const g=document.createElementNS(ns,"g"); const r=document.createElementNS(ns,"rect");
+      r.setAttribute("x",x); r.setAttribute("y",200-h); r.setAttribute("width",w); r.setAttribute("height",h); r.setAttribute("fill",L.fill); r.setAttribute("opacity",L.o); g.append(r);
+      for(let wy=200-h+8; wy<195; wy+=9){ for(let wx=x+4; wx<x+w-6; wx+=8){ if(rnd()<.28){ const q=document.createElementNS(ns,"rect");
+        q.setAttribute("x",wx); q.setAttribute("y",wy); q.setAttribute("width",4); q.setAttribute("height",2); q.setAttribute("fill",L.win); q.setAttribute("opacity",.85); g.append(q); } } }
+      if(rnd()<.3){ const a=document.createElementNS(ns,"rect"); a.setAttribute("x",x+w/2-1); a.setAttribute("y",200-h-18); a.setAttribute("width",2); a.setAttribute("height",18); a.setAttribute("fill",L.fill); g.append(a); }
+      svg.append(g); x+=w+2+rnd()*6; } });
+}
+
+// ---------- boot ----------
+drawSkyline();
+render();
+(async () => {
+  let timer = setTimeout(()=>setSave("Still connecting… your routines will appear when the store answers."), 10000);
+  try{ db = window.claude && window.claude.use ? await window.claude.use("db") : null; }catch(_){ db=null; }
+  startSheetCheck();
+  if(!db){
+    clearTimeout(timer);
+    banner("This page can't reach its saved routines here, so anything you build is kept on this device only and Claude can't see it. Open it from your Claude project to send routines to Claude.","warn");
+    try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("rb_")){ const r=normRoutine(JSON.parse(localStorage.getItem(k))); routines[r.id]=r; } } }catch(_){}
+    currentId = Object.keys(routines)[0]||null; setSave("Saved on this device only"); render(); return;
+  }
+  SKEYS.forEach(s=>db.doc("library/"+s).onSnapshot(snap=>{
+    libs[s] = snap.exists ? {...snap.data()} : {moves:[]}; datalists();
+    if(routines[currentId]) render();
+  }, ()=>{}));
+  db.collection("inspo").onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); inspo=m; if(view==="inspo") render(); }, ()=>{});
+  db.collection("reviews").onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); reviews=m; if(view==="reviews") render(); }, ()=>{});
+  db.collection("rosters").onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); rosters=m; if(view==="reuse") render(); }, ()=>{});
+  db.doc("muscles/custom").onSnapshot(snap=>{ customMus = snap.exists ? {...((snap.data()||{}).map||{})} : {}; datalists(); if(routines[currentId]) render(); }, ()=>{});
+  db.doc("schedule/assigned").onSnapshot(snap=>{ schedule = snap.exists ? snap.data() : null; if(routines[currentId]) render(); }, ()=>{});
+  db.collection("routines").onSnapshot(snap=>{
+    clearTimeout(timer);
+    const editing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#main input, #main textarea, #main select");
+    snap.docs.forEach(d=>{
+      const incoming = d.data(); const mine = routines[d.id];
+      if(!mine || (incoming.updatedAt||0) > (mine.updatedAt||0) || incoming.status!==mine.status && !saveTimer) routines[d.id] = normRoutine(JSON.parse(JSON.stringify(incoming)));
+    });
+    const ids = new Set(snap.docs.map(d=>d.id));
+    Object.keys(routines).forEach(id=>{ if(!ids.has(id) && !routines[id]._unsaved && !snap.metadata.hasPendingWrites && routines[id].createdAt < Date.now()-5000) delete routines[id]; });
+    if(!snap.metadata.fromCache && !window.__rbChosen || !currentId || !routines[currentId]){
+      // Default view: the newest routine still being worked on; if everything is already in the sheet, a fresh routine.
+      const open = Object.values(routines).filter(r=>r.status!=="added" && !r._unsaved && r.kind!=="append").sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+      if(open.length) currentId = open[0].id;
+      else { const fresh = Object.values(routines).find(r=>r._unsaved) || Object.assign(newRoutine(), {_unsaved:true}); routines[fresh.id] = fresh; currentId = fresh.id; }
+      if(!snap.metadata.fromCache) window.__rbChosen = true;
+    }
+    setSave(snap.metadata.fromCache ? "Showing saved copy, checking for updates…" : "Saved");
+    if(editing) renderList(); else render();
+  }, err=>{ clearTimeout(timer); banner("Couldn't load your routines ("+esc(err.code)+"). Reload the page to try again.","warn"); });
+})();
+})();
+</script>
+
+</body></html>

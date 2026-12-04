@@ -1,0 +1,4501 @@
+{
+  "about": "Starter Lagree move library. Names and variations as taught; muscles from the builder rules (standard exercise anatomy, plus Lagree Academy Level 1 \"Muscles Worked\" where noted). No springs/tensions: set those for your own machines.",
+  "count": 242,
+  "moves": [
+    {
+      "move": "Arm Circles",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Side delts"
+      ],
+      "secondary": [
+        "Front delts",
+        "Rear delts"
+      ],
+      "note": "Keep the shoulders down, away from the ears",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Baby Skater",
+      "variations": [
+        "Goodmornings",
+        "Squat continue"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: abductors (side glute), glutes; quads, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bear",
+      "variations": [
+        "Pike"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bear Dips",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bear Hold",
+      "variations": [
+        "Pulse"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bear Marches",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bear Pike",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bearis Wheel",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bicep pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bird Dog Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Glute max",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bird Dog Upper Lift",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Biceps"
+      ],
+      "note": "Lagree Academy: chest; shoulders, biceps, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bungee Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [
+        "bungee"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Bungee Kick",
+      "variations": [
+        "Side Lying Leg Press"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Lagree Academy (R Bungee Kick)",
+      "mapped": true,
+      "equipment": [
+        "bungee"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Burpees",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Quads",
+        "Chest"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Cardio burst",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Carriage Lat Pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Carriage Pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Catfish",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Triceps"
+      ],
+      "note": "Lagree Academy lists triceps, shoulders, lats, abs (plank series)",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Center Reaches",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Chest Opener",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        "Triceps",
+        "Upper back"
+      ],
+      "note": "Lagree Academy: shoulders; triceps and back assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Chest Press",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Triceps",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Corkscrew",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Crunch Arm Pulse",
+      "variations": [
+        "Flutter Kicks"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Crunches",
+      "variations": [
+        "Leg Extensions"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Curtsy Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius",
+        "Quads"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Dancing Bear",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Deep Mega Donkey Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Squeeze the glute at the top",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Donkey Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Squeeze the glute at the top",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Draw the sword",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Rear delts",
+        "Side delts"
+      ],
+      "secondary": [
+        "Mid back"
+      ],
+      "note": "Diagonal pull across the body",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Elevated Plank to Pike",
+      "variations": [
+        "Push Ups"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Elevated Plank to Pike Push Ups",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Elevator Lunge",
+      "variations": [
+        "Start w/ Hold",
+        "Hinge",
+        "Bungee Curl",
+        "Bungee"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [
+        "bungee"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Elevator Lunge Longline",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Escalator Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Extension",
+      "variations": [
+        "Bicep Curl"
+      ],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Face Up Plank Hold",
+      "variations": [
+        "Bridges",
+        "Alternating Leg Lifts"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Floor Lunge",
+      "variations": [
+        "Torso Twist and Heel Raise"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forearm Plank",
+      "variations": [
+        "Up & Downs"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forearm Plank Hold",
+      "variations": [
+        "Tap",
+        "Toe Taps"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forearm Plank to Pike",
+      "variations": [
+        "Hold Plank for Toe Taps"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forearm Plank Walk",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forearm Saw",
+      "variations": [
+        "Forearm Plank",
+        "Toe Taps",
+        "Kneeling Crunch"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forward Facing Tailbone Torso Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Forward Facing Torso Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "French Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Froggy Kick",
+      "variations": [
+        "Bird Dog Crunch"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy (Froggy Kicks, obliques series)",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Front Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Front Raise to Chest Press",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Front delts"
+      ],
+      "secondary": [
+        "Side delts"
+      ],
+      "note": "Lift with the delts, not a shrug",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Front Shoulder Raise",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Front delts"
+      ],
+      "secondary": [
+        "Side delts"
+      ],
+      "note": "Lift with the delts, not a shrug",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Front Side Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Full Range",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Bird Dog Crunches",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Glute max",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Hip flexors",
+        "Shoulders"
+      ],
+      "note": "Round the spine to pull the knees in",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R alternating Plank Holds",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Baby Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Hip flexors",
+        "Shoulders"
+      ],
+      "note": "Round the spine to pull the knees in",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Plank Hold",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Saw",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Side Plank",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute medius",
+        "Shoulders"
+      ],
+      "note": "Keep hips stacked and lifted",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Single Leg Hamstring Curl",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Calves"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; calves (gastrocnemius) assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Soul Train",
+      "variations": [],
+      "blocks": [
+        "Core",
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques",
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: obliques and abs",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Static Froggy Kick",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Abs",
+        "Triceps"
+      ],
+      "note": "Lagree Academy (R Froggy Kick): glutes; abs, triceps, shoulders assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Static Scrambled Egg",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy: obliques; glutes, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Twisted Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G R Twisted Saw",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Saw",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Side Plank",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute medius",
+        "Shoulders"
+      ],
+      "note": "Keep hips stacked and lifted",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Side Rail Squat",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Static R Scrambled Eggs",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy: obliques; glutes, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Twisted Catfish",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Twisted version of the Catfish (plank series); rotation adds the obliques",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Twisted Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "G Twisted Saw",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Hammer Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        "Forearms"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Hamstring Curl",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Calves"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; calves (gastrocnemius) assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Elevator",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Elevator Lunge",
+      "variations": [
+        "Deadlift"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Escalator Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Floor Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy High Pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Upper traps",
+        "Side delts"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Heavy Squats",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "High Pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Upper traps",
+        "Side delts"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "High Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Hold Bear",
+      "variations": [
+        "Pulse",
+        "Twisted Bear"
+      ],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Hold Plank",
+      "variations": [
+        "Push ups"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Ice Breaker",
+      "variations": [
+        "or Mega Catfish"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Inner Thighs",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Lagree Academy: adductors, glutes",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Knee Strap Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Hip flexors",
+        "Shoulders"
+      ],
+      "note": "Round the spine to pull the knees in",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Knee Strap Crunches",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Hip flexors",
+        "Shoulders"
+      ],
+      "note": "Round the spine to pull the knees in",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Baby Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling French Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Inner Thigh",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Lagree Academy: adductors, glutes",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Inner Thighs",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Lagree Academy: adductors, glutes",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Plank to Pike",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Side Torso Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Side Torso Reach",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Kneeling Torso Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lat Pull",
+      "variations": [
+        "Both Arms"
+      ],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lat Push",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lat Pushdown",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lat Raise to Chest Press",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Side delts"
+      ],
+      "secondary": [
+        "Front delts",
+        "Upper traps"
+      ],
+      "note": "Lead with the elbows; no shrug",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Leg Extensions",
+      "variations": [
+        "Scissor Kick"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Lower abs"
+      ],
+      "secondary": [
+        "Hip flexors"
+      ],
+      "note": "Press the low back down",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Leg Lifts",
+      "variations": [
+        "Extension"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Lower abs"
+      ],
+      "secondary": [
+        "Hip flexors"
+      ],
+      "note": "Press the low back down",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Leg Sweep",
+      "variations": [
+        "Leg Press"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lying Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Lying Shoulder Press",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Front delts",
+        "Side delts"
+      ],
+      "secondary": [
+        "Triceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Mega Chest Press",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Triceps",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Mega Lying Lat Pull",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        "Biceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Mega Preacher Curls",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Mermaid",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Lats"
+      ],
+      "note": "Side bend: lengthen before you crunch",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Mini Twister",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": "bodyweight scramble egg"
+    },
+    {
+      "move": "Mono Army Crawl",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [
+        "monorail"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Monorail Express Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [
+        "monorail"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Narrow Stance Outer Thighs",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Upper glute fibers help lift the leg out",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Newspaper",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Rear delts",
+        "Shoulders"
+      ],
+      "secondary": [
+        "Triceps"
+      ],
+      "note": "Lagree Academy: shoulders and rear delts; triceps and back assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank Ferriswheel",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank Hold",
+      "variations": [
+        "Plank to Pike",
+        "Spider Kicks (bring knee to elbow)",
+        "Up & Downs",
+        "Saw"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank Hold to Plank to Pike",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank Holds",
+      "variations": [
+        "Forearm Plank",
+        "Alternating Leg Lifts"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank Shoulder Taps",
+      "variations": [
+        "Hip Dips"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "Resist rotation; hips stay level",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Plank to Pike",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Platform Spider Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Lagree Academy: glutes; hamstrings, abs, triceps, shoulders assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Bird Dog",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Corkscrew",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Donkey Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Squeeze the glute at the top",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Floor Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Forearm Saw to R Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R G Single Leg Soul Train",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques",
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: obliques and abs",
+      "mapped": true,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Hamstring Curl",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Calves"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; calves (gastrocnemius) assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Hip flexors",
+        "Shoulders"
+      ],
+      "note": "Round the spine to pull the knees in",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Nitehawk",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank",
+      "variations": [
+        "R Bear"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank Hold",
+      "variations": [
+        "Up & Downs",
+        "Plank to Pike"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank to Pike",
+      "variations": [
+        "Hold",
+        "Climbers"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank to Plank to Pike",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Lift with the lower abs, not momentum",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank to Push Ups",
+      "variations": [
+        "Hip Dips"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Triceps",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Plank Up & Downs",
+      "variations": [
+        "Bear"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "note": "Keep hips from rocking side to side",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Saw",
+      "variations": [
+        "Kneeling Crunch"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Saw to Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Side Plank",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute medius",
+        "Shoulders"
+      ],
+      "note": "Keep hips stacked and lifted",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Single Leg Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Single Leg Squat",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Glute medius"
+      ],
+      "note": "Balance challenge",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Single Leg Super Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Single Legged Bear",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs",
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Hips stay square as the leg lifts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Skating",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: abductors (side glute), glutes; quads, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Soul Train",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques",
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: obliques and abs",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Tailbone Angel",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Twisted Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Twisted Saw",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Twisted Wheelbarrow",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Walking Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "R Wheelbarrow",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Runners Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "S Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Saw",
+      "variations": [
+        "Kneeling Crunch"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Front delts",
+        "Lats"
+      ],
+      "note": "Ribs down, keep a long plank",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Scrambled Eggs",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy: obliques; glutes, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Seated High Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Seated Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Seated Tricep Dips",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        "Chest",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Sexy Angel",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Sexy Back",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps",
+        "Rear delts"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: triceps, rear delts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Sexy Back Swimmer",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps",
+        "Rear delts"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: triceps, rear delts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Sexy Back to Sexy Swimmer",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps",
+        "Rear delts"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: triceps, rear delts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Sexy Swimmer",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Shoulder Press",
+      "variations": [
+        "Hip Bone on Carriage",
+        "Arms Low on Handle Bar",
+        "Rear Delt Fly"
+      ],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Front delts",
+        "Side delts"
+      ],
+      "secondary": [
+        "Triceps"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Shoulder Raise",
+      "variations": [
+        "Lean Back and Pulse"
+      ],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Front delts",
+        "Side delts"
+      ],
+      "secondary": [
+        "Upper traps"
+      ],
+      "note": "Lift with the delts, not a shrug",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Lying Leg Lifts",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Lying Leg Press",
+      "variations": [
+        "Cable",
+        "Cables"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: glutes",
+      "mapped": true,
+      "equipment": [
+        "cables"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Lying Leg Sweep",
+      "variations": [
+        "Cable"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [
+        "cables"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Plank",
+      "variations": [
+        "Hip Dips",
+        "Thread the Needle",
+        "Cable Crunch"
+      ],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute medius",
+        "Shoulders"
+      ],
+      "note": "Keep hips stacked and lifted",
+      "mapped": true,
+      "equipment": [
+        "cables"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Plank Cable Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [
+        "cables"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Rail Squat",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Spider Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Lagree Academy: glutes; hamstrings, abs, triceps, shoulders assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Squat",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Torso Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [
+        "floor strap"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Side Wheelbarrow",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": "single leg wheelbarrow"
+    },
+    {
+      "move": "Single Arm Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Arm Rear Delt Fly",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Rear delts"
+      ],
+      "secondary": [
+        "Mid back"
+      ],
+      "note": "Squeeze the shoulder blades together",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Arm Row",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Arm Sexy Back",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps",
+        "Rear delts"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: triceps, rear delts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Arm Sexy Back Swimmer",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps",
+        "Rear delts"
+      ],
+      "secondary": [],
+      "note": "Lagree Academy: triceps, rear delts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Arm Upper Lift",
+      "variations": [
+        "Crunch"
+      ],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Biceps"
+      ],
+      "note": "Lagree Academy: chest; shoulders, biceps, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Leg Bear",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs",
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Hips stay square as the leg lifts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Leg Deadlift",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Lower back"
+      ],
+      "note": "Hinge at the hips, flat back",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Leg Hamstring Curl",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Calves"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; calves (gastrocnemius) assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Leg Squat",
+      "variations": [
+        "Split Squat"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Glute medius"
+      ],
+      "note": "Balance challenge",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Legged Bear",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Abs",
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Hips stay square as the leg lifts",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Single Rear Delt Fly",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Rear delts"
+      ],
+      "secondary": [
+        "Mid back"
+      ],
+      "note": "Squeeze the shoulder blades together",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Skater",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: abductors (side glute), glutes; quads, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Skating",
+      "variations": [
+        "Twist and Pulse Platform Leg"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: abductors (side glute), glutes; quads, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Spider Kick",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute max"
+      ],
+      "secondary": [
+        "Hamstrings",
+        "Abs"
+      ],
+      "note": "Lagree Academy: glutes; hamstrings, abs, triceps, shoulders assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Spider Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Standing Inner Thigh",
+      "variations": [
+        "Squats"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Lagree Academy: adductors, glutes",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Standing Inner thighs",
+      "variations": [
+        "Squats"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Lagree Academy: adductors, glutes",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Standing Outer Thighs",
+      "variations": [
+        "Squats"
+      ],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Upper glute fibers help lift the leg out",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Static G R Bird Dog",
+      "variations": [
+        "Froggy Kick"
+      ],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "back of machine",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Static Scrambled Eggs",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy: obliques; glutes, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Static Super Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Static Twists",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Straight Arm Crunch",
+      "variations": [
+        "Leg Lifts"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Lats"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Straight Arm Crunches",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Lats"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Suitcase Rows",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Lats",
+        "Mid back"
+      ],
+      "secondary": [
+        "Rear delts"
+      ],
+      "note": "Squeeze shoulder blades together; biceps help too",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Super Crunch",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Super Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": "R floor Lunge"
+    },
+    {
+      "move": "Swimmer",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tabletop Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tabletop Scrambled Eggs",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Glute max",
+        "Hamstrings"
+      ],
+      "note": "Lagree Academy: obliques; glutes, hamstrings assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tailbone Angel",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [],
+      "secondary": [],
+      "note": "",
+      "mapped": false,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tailbone Bicep Curl",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [],
+      "note": "Elbows stay pinned",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tailbone Outer Thigh Press",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Glute medius"
+      ],
+      "secondary": [
+        "Glute max"
+      ],
+      "note": "Upper glute fibers help lift the leg out",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tailbone Torso Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tricep Dips",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        "Chest",
+        "Front delts"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tricep Extension",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Tricep Pull",
+      "variations": [
+        "Press"
+      ],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Bear Pike",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Bear Plank",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Catfish",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Twisted version of the Catfish (plank series); rotation adds the obliques",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Kneeling Crunch",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Plank to Pike",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted R Bear",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Saw",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Saw on Knee",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twisted Wheelbarrow",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs",
+        "Shoulders"
+      ],
+      "note": "Rotation comes from the waist, not the hips",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Twister",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Upper Lift",
+      "variations": [],
+      "blocks": [
+        "Arms"
+      ],
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Biceps"
+      ],
+      "note": "Lagree Academy: chest; shoulders, biceps, abs assist",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Walking Bear",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders",
+        "Hip flexors"
+      ],
+      "note": "Knees hover; core does the work",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Warrior Lunge Elevator Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Warrior Pose Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Well Lunge",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Hamstrings",
+        "Glute max"
+      ],
+      "secondary": [
+        "Quads"
+      ],
+      "note": "Lagree Academy: hamstrings, glutes; quads, abs assist. Front knee over the ankle",
+      "mapped": true,
+      "equipment": [
+        "well"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Well Squat",
+      "variations": [],
+      "blocks": [
+        "Legs"
+      ],
+      "primary": [
+        "Quads",
+        "Glute max"
+      ],
+      "secondary": [
+        "Adductors"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [
+        "well"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Well Twist",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [
+        "well"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Well Twister",
+      "variations": [],
+      "blocks": [
+        "Obliques"
+      ],
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        "Abs"
+      ],
+      "note": "Rotate from the ribs; keep hips square",
+      "mapped": true,
+      "equipment": [
+        "well"
+      ],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Wheelbarrow",
+      "variations": [
+        "Up & Downs",
+        "Up & Downs (elevator)"
+      ],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    },
+    {
+      "move": "Wheelbarrow walk",
+      "variations": [],
+      "blocks": [
+        "Core"
+      ],
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        "Shoulders"
+      ],
+      "note": "",
+      "mapped": true,
+      "equipment": [],
+      "position": "",
+      "pregnancy_alternative": ""
+    }
+  ]
+}
